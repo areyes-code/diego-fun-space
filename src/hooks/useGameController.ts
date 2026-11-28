@@ -3,16 +3,17 @@ import { createDragon, dragonSpecies, speciesById } from '../data'
 import type { BattleEvent, BattleLogEntry, BattleState, DragonInstance, DragonType, GameSave, Move, View } from '../types'
 import { clearSave, loadSave, persistSave } from '../game/storage'
 import { addCapturedInstance, moveInstance, registerEvolution, registerSeen, renameInstance } from '../game/registration'
-import { applyAttackExperience, doesLightEncounterAppear, effectivenessText, getLegendaryEncounter, getLightEncounter, getLightEncounterPlanet, getWildEncounter, getOpponentTeam, isDarkGangAmbush, resolveAttack, resolveCaptureAttempt } from '../game/battle'
+import { applyAttackExperience, doesLightEncounterAppear, effectivenessText, getChampionCounterIndex, getLegendaryEncounter, getLightEncounter, getLightEncounterPlanet, getWildEncounter, getOpponentTeam, isDarkGangAmbush, resolveAttack, resolveCaptureAttempt } from '../game/battle'
 import { filterDexSpecies } from '../game/dex'
 import { advanceStoryStep, getWildCaptureCount } from '../game/quests'
 import type { UnlockOptions } from '../components/UnlockScreen'
 import { AMBUSH_ESCAPE_COST, consumeOrb, getBattleReward, getGymEntryCost, getSelectedHealingCost, normalizeCoins, orbById, PORTAL_COST, purchaseOrb, type CaptureOrbId } from '../game/economy'
 import { getHighestUnlockedPlanet } from '../game/solarMap'
+import { canChallengeChampion, legendaryDragonIds } from '../game/quests'
 
 const badgeNames = ['Ember', 'Bloom', 'Spark', 'Breeze', 'Tide', 'Frost', 'Eclipse', 'Radiant']
-type TrainerBattleKind = 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss'
-type GymBattleKind = Exclude<TrainerBattleKind, 'gang' | 'jakeBoss'>
+type TrainerBattleKind = 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss' | 'champion'
+type GymBattleKind = Exclude<TrainerBattleKind, 'gang' | 'jakeBoss' | 'champion'>
 
 function displayName(dragon: DragonInstance): string {
   const speciesName = speciesById[dragon.speciesId].name
@@ -149,7 +150,7 @@ export function useGameController() {
     const starter = createDragon(selectedStarter, 5)
     const starterSpecies = speciesById[selectedStarter]
     setSave({
-      saveVersion: 4,
+      saveVersion: 5,
       playerName: playerName.trim() || 'Nova',
       starterId: selectedStarter,
       party: [starter],
@@ -163,6 +164,8 @@ export function useGameController() {
       gymProgress: { fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 },
       storyStep: 0,
       darkGangDefeated: false,
+      championDefeated: false,
+      championArenaVisited: false,
       currentPlanet: 0,
       mossgroveCaptureBaseline: 0,
       hasVisitedEmberfall: false,
@@ -262,6 +265,8 @@ export function useGameController() {
           badges: options.badges,
           gymProgress: options.gymProgress,
           darkGangDefeated: options.jakeDefeated,
+          championDefeated: options.championDefeated,
+          championArenaVisited: options.championDefeated ? next.championArenaVisited : false,
           lightEncountersCaught: options.lightEncountersCaught ? [1, 3, 5, 7] : [],
           storyStep: options.badges.includes('Radiant') ? Math.max(23, next.storyStep) : next.storyStep,
         }
@@ -278,15 +283,16 @@ export function useGameController() {
     setToast('1,000 Coins added.')
   }
 
-  const levelPartyTo45 = () => {
+  const levelPartyBy10 = () => {
     setSave((current) => {
       if (!current) return current
       const party: DragonInstance[] = current.party.map((dragon) => {
-        let rebuilt = createDragon(dragon.speciesId, 45)
+        const nextLevel = dragon.level + 10
+        let rebuilt = createDragon(dragon.speciesId, nextLevel)
         let speciesId = dragon.speciesId
-        while (speciesById[speciesId].evolvesTo && speciesById[speciesId].evolvesAt! <= 45) {
+        while (speciesById[speciesId].evolvesTo && speciesById[speciesId].evolvesAt! <= nextLevel) {
           speciesId = speciesById[speciesId].evolvesTo!
-          rebuilt = createDragon(speciesId, 45)
+          rebuilt = createDragon(speciesId, nextLevel)
         }
         return {
           ...rebuilt,
@@ -305,7 +311,7 @@ export function useGameController() {
       return evolutionUpdates
     })
     setActivePartyIndex(0)
-    setToast('Party set to level 45.')
+    setToast('Party gained 10 levels.')
   }
 
   const markSeen = (speciesId: string) => {
@@ -447,11 +453,11 @@ export function useGameController() {
   }
 
   const beginTrainerBattle = (kind: TrainerBattleKind, originPlanet?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8) => {
-    if (!save) return
+    if (!save) return false
     const entryCost = getGymEntryCost(kind)
     if (entryCost > 0 && entryCost > normalizeCoins(save.coins)) {
       setToast(`This gym battle costs ${entryCost} Coins.`)
-      return
+      return false
     }
     const currentBattlePlanet: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 = save.currentPlanet === 0 ? 1 : save.currentPlanet
     const trainerPlanet = originPlanet ?? (
@@ -469,7 +475,7 @@ export function useGameController() {
           ? 7
         : kind === 'lightGym'
           ? 8
-        : kind === 'gang' || kind === 'jakeBoss'
+        : kind === 'gang' || kind === 'jakeBoss' || kind === 'champion'
           ? currentBattlePlanet
           : 1
     )
@@ -478,7 +484,7 @@ export function useGameController() {
     if (firstAbleDragon < 0) {
       setToast('No dragons can battle. Visit the Healing Center.')
       setView(trainerPlanet === 1 ? 'planet1' : trainerPlanet === 2 ? 'planet2' : trainerPlanet === 3 ? 'planet3' : trainerPlanet === 4 ? 'planet4' : trainerPlanet === 5 ? 'planet5' : trainerPlanet === 6 ? 'planet6' : trainerPlanet === 7 ? 'planet7' : 'planet8')
-      return
+      return false
     }
     if (entryCost > 0) {
       setSave((current) => current
@@ -502,7 +508,7 @@ export function useGameController() {
                   ? save.gymProgress.dark
                   : kind === 'lightGym'
                     ? save.gymProgress.light
-                    : kind === 'jakeBoss'
+                    : kind === 'jakeBoss' || kind === 'champion'
                       ? 2
                       : 2
     const encounterName = kind === 'fireGym'
@@ -523,7 +529,9 @@ export function useGameController() {
                     ? trainerPhase === 2 ? 'Gym Leader Auriel' : `Light Gym Trainer ${trainerPhase + 1}`
                     : kind === 'jakeBoss'
                       ? 'Dark Gang Leader Jake'
-                      : 'Dark Gang Captain'
+                      : kind === 'champion'
+                        ? 'Champion Mark'
+                        : 'Dark Gang Captain'
     const enemyTeam = getOpponentTeam(kind, trainerPhase, getHighestUnlockedPlanet(save))
     const enemy = enemyTeam[0]
     enemyTeam.forEach((dragon) => markSeen(dragon.speciesId))
@@ -536,7 +544,9 @@ export function useGameController() {
       enemyName: encounterName,
       log: [{
         side: 'system',
-        text: kind === 'jakeBoss'
+        text: kind === 'champion'
+          ? `Champion Mark takes the stage and sends out ${speciesById[enemy.speciesId].name}!`
+          : kind === 'jakeBoss'
           ? `Jake emerges from his fortress and sends out ${speciesById[enemy.speciesId].name}!`
           : kind === 'gang' && originPlanet
           ? `The Dark Gang ambushed you! ${encounterName} sent out ${speciesById[enemy.speciesId].name}!`
@@ -554,9 +564,27 @@ export function useGameController() {
     }
     setBattleBusy(false)
     setViewState('battle')
+    return true
   }
 
   const requestTrainerBattle = (kind: TrainerBattleKind) => {
+    if (kind === 'champion') {
+      if (!save) return
+      if (save.championDefeated) {
+        setToast('You have already earned the Starcrest Championship.')
+        return
+      }
+      if (!canChallengeChampion(save)) {
+        setToast(`Capture all four legendary Dragons before challenging Mark.`)
+        return
+      }
+      if (!beginTrainerBattle(kind)) return
+      if (!save.championArenaVisited) {
+        setSave((current) => current ? { ...current, championArenaVisited: true } : current)
+        setEventQueue([{ kind: 'championArenaIntro' }])
+      }
+      return
+    }
     if (kind === 'gang' || kind === 'jakeBoss') {
       beginTrainerBattle(kind)
       return
@@ -628,16 +656,17 @@ export function useGameController() {
     setPendingCostAction({ kind: 'travel', destination })
   }
 
-  const enemyTurn = (attackingIndex = activePartyIndex, activeOverride?: DragonInstance) => {
+  const enemyTurn = (attackingIndex = activePartyIndex, activeOverride?: DragonInstance, battleOverride?: BattleState) => {
     if (!save || !battle) return
+    const activeBattle = battleOverride ?? battle
     const active = activeOverride ?? save.party[attackingIndex]
     if (!active) return
-    const currentEnemy = battle.enemyTeam[battle.enemyActiveIndex] ?? battle.enemy
+    const currentEnemy = activeBattle.enemyTeam[activeBattle.enemyActiveIndex] ?? activeBattle.enemy
     const enemyMove = currentEnemy.moves[Math.floor(Math.random() * currentEnemy.moves.length)]
     const enemySpecies = speciesById[currentEnemy.speciesId]
     const playerName = displayName(active)
     const result = resolveAttack(currentEnemy, active, enemyMove, Math.random, {
-      accuracyCheck: false,
+      accuracyCheck: battle.kind !== 'champion' ? false : true,
       attackScale: 0.28,
       defenseScale: 0.16,
       variance: false,
@@ -665,9 +694,19 @@ export function useGameController() {
         const nextIndex = party.findIndex((dragon, index) => index !== attackingIndex && dragon.hp > 0)
         if (nextIndex >= 0) {
           setActivePartyIndex(nextIndex)
+          const counterIndex = activeBattle.kind === 'champion'
+            ? getChampionCounterIndex(activeBattle.enemyTeam, party[nextIndex])
+            : activeBattle.enemyActiveIndex
+          const counterEnemy = activeBattle.enemyTeam[counterIndex] ?? activeBattle.enemy
           entries.push({ side: 'player', text: `${displayName(party[nextIndex])} entered the battle!` })
+          if (activeBattle.kind === 'champion' && counterIndex !== activeBattle.enemyActiveIndex) {
+            entries.push({ side: 'opponent', text: `Champion Mark switched to ${speciesById[counterEnemy.speciesId].name}!` })
+          }
           setBattle((currentBattle) => currentBattle ? {
             ...currentBattle,
+            enemy: counterEnemy,
+            enemyActiveIndex: counterIndex,
+            playerSwitchLocked: false,
             log: [...currentBattle.log, ...entries],
           } : currentBattle)
         } else {
@@ -688,7 +727,7 @@ export function useGameController() {
 
       setSave((current) => current ? { ...current, party } : current)
       setBattleBusy(false)
-    }, 180)
+    }, 1500)
   }
 
   const useMove = (move: Move) => {
@@ -707,6 +746,7 @@ export function useGameController() {
     if (!result.hit) {
       setBattle((current) => current ? {
         ...current,
+        playerSwitchLocked: false,
         log: [...current.log, { side: 'player', text: `${playerName} used ${move.name}, but missed!` }],
       } : current)
       enemyTurn(activeIndex)
@@ -744,9 +784,24 @@ export function useGameController() {
     if (enemyHp <= 0) {
       const leaderBattle = battle.trainerPhase === 2
 
-      if (battle.kind !== 'wild' && battle.enemyTeam.length > battle.enemyActiveIndex + 1) {
-        const nextEnemyIndex = battle.enemyActiveIndex + 1
-        const nextEnemy = battle.enemyTeam[nextEnemyIndex]
+      const hasNextChampionEnemy = battle.kind === 'champion'
+        && enemyTeamAfterHit.some((dragon) => dragon.hp > 0)
+      if (battle.kind === 'champion'
+        ? hasNextChampionEnemy
+        : battle.kind !== 'wild' && battle.enemyTeam.length > battle.enemyActiveIndex + 1) {
+        const nextEnemyIndex = battle.kind === 'champion'
+          ? getChampionCounterIndex(enemyTeamAfterHit, rewardedDragon)
+          : battle.enemyActiveIndex + 1
+        const nextEnemy = enemyTeamAfterHit[nextEnemyIndex]
+        const remainingChampionDragons = battle.kind === 'champion'
+          ? enemyTeamAfterHit.filter((dragon) => dragon.hp > 0).length
+          : 0
+        const championRestAvailable = battle.kind === 'champion'
+          && remainingChampionDragons === 4
+          && !battle.championRestUsed
+        if (championRestAvailable) {
+          setEventQueue((queue) => [...queue, { kind: 'championRest' }])
+        }
         setBattle({
           ...battle,
           enemy: nextEnemy,
@@ -754,6 +809,8 @@ export function useGameController() {
           enemyTeam: enemyTeamAfterHit.map((enemy, index) =>
             index === battle.enemyActiveIndex ? { ...enemy, hp: 0 } : enemy,
           ),
+          playerSwitchLocked: false,
+          championRestUsed: battle.championRestUsed || championRestAvailable,
           log: [
             ...battle.log,
             { side: 'player', text: `${playerName} used ${move.name}!${effect}` },
@@ -791,6 +848,9 @@ export function useGameController() {
       }
       if (battle.kind === 'jakeBoss') {
         setEventQueue((queue) => [...queue, { kind: 'jakeVictory' }])
+      }
+      if (battle.kind === 'champion') {
+        setEventQueue((queue) => [...queue, { kind: 'championVictory' }])
       }
 
       setSave((current) => {
@@ -831,6 +891,7 @@ export function useGameController() {
             light: battle.kind === 'lightGym' ? Math.min(2, current.gymProgress.light + (leaderBattle ? 0 : 1)) as 0 | 1 | 2 : current.gymProgress.light,
           },
           darkGangDefeated: battle.kind === 'jakeBoss' ? true : registered.darkGangDefeated,
+          championDefeated: battle.kind === 'champion' ? true : registered.championDefeated,
           storyStep: leaderBattle && battle.kind === 'lightGym'
             ? Math.max(23, registered.storyStep)
             : leaderBattle && battle.kind === 'darkGym'
@@ -875,13 +936,45 @@ export function useGameController() {
       ...current,
       enemy: { ...current.enemy, hp: enemyHp },
       enemyTeam: enemyTeamAfterHit,
+      playerSwitchLocked: false,
       log: [
         ...current.log,
         { side: 'player', text: `${playerName} used ${move.name}!${effect}` },
         { side: 'system', text: `${playerName} gained ${attackReward.xpGain} XP.` },
       ],
     } : current)
-    enemyTurn(activeIndex, rewardedDragon)
+    const championCounterIndex = battle.kind === 'champion'
+      ? getChampionCounterIndex(enemyTeamAfterHit, rewardedDragon)
+      : battle.enemyActiveIndex
+    const championCounter = battle.enemyTeam[championCounterIndex] ?? battle.enemy
+    const championDidSwitch = championCounterIndex !== battle.enemyActiveIndex
+    const battleForEnemyTurn = championDidSwitch
+      ? {
+          ...battle,
+          enemy: championCounter,
+          enemyActiveIndex: championCounterIndex,
+          enemyTeam: enemyTeamAfterHit,
+          playerSwitchLocked: true,
+        }
+      : {
+          ...battle,
+          enemyTeam: enemyTeamAfterHit,
+          playerSwitchLocked: false,
+        }
+    if (championDidSwitch) {
+      setBattle((current) => current ? {
+        ...current,
+        enemy: championCounter,
+        enemyActiveIndex: championCounterIndex,
+        enemyTeam: enemyTeamAfterHit,
+        playerSwitchLocked: true,
+        log: [
+          ...(current.log ?? []),
+          { side: 'opponent', text: `Champion Mark switched to ${speciesById[championCounter.speciesId].name}!` },
+        ],
+      } : current)
+    }
+    enemyTurn(activeIndex, rewardedDragon, battleForEnemyTurn)
   }
 
   const tryCapture = () => {
@@ -945,6 +1038,12 @@ export function useGameController() {
         ...queue,
         { kind: 'catch', speciesId: species.id, joinedParty },
       ])
+      if (
+        battle.kind === 'legendaryEncounter'
+        && legendaryDragonIds.every((id) => id === species.id || save.caught.includes(id))
+      ) {
+        setEventQueue((queue) => [...queue, { kind: 'championReveal' }])
+      }
       setBattleBusy(false)
       return
     }
@@ -982,6 +1081,10 @@ export function useGameController() {
   const switchDragon = (nextIndex: number) => {
     if (!save || !battle || battle.finished || battleBusy || nextIndex === activePartyIndex) return
     const nextDragon = save.party[nextIndex]
+    if (battle.playerSwitchLocked) {
+      setToast('Attack this turn before switching again.')
+      return
+    }
     if (!nextDragon || nextDragon.hp <= 0) {
       setToast('That dragon needs to rest!')
       return
@@ -989,11 +1092,25 @@ export function useGameController() {
 
     setBattleBusy(true)
     setActivePartyIndex(nextIndex)
+    const counterIndex = battle.enemyActiveIndex
+    const counterEnemy = battle.enemy
+    const switchedBattle = {
+      ...battle,
+      enemy: counterEnemy,
+      enemyActiveIndex: counterIndex,
+      playerSwitchLocked: true,
+    }
     setBattle((current) => current ? {
       ...current,
-      log: [...current.log, { side: 'player', text: `${displayName(nextDragon)} entered the battle!` }],
+      enemy: counterEnemy,
+      enemyActiveIndex: counterIndex,
+      playerSwitchLocked: true,
+      log: [
+        ...current.log,
+        { side: 'player', text: `${displayName(nextDragon)} entered the battle!` },
+      ],
     } : current)
-    enemyTurn(nextIndex)
+    enemyTurn(nextIndex, nextDragon, switchedBattle)
   }
 
   const buyCaptureOrb = (orbId: CaptureOrbId) => {
@@ -1008,6 +1125,19 @@ export function useGameController() {
       setToast(`${orbById[orbId].name} added to your bag.`)
       return result.save
     })
+  }
+
+  const useChampionRest = (instanceId: string) => {
+    setSave((current) => {
+      if (!current) return current
+      return {
+        ...current,
+        party: current.party.map((dragon) =>
+          dragon.instanceId === instanceId ? { ...dragon, hp: dragon.maxHp } : dragon),
+      }
+    })
+    setEventQueue((queue) => queue.filter((event) => event.kind !== 'championRest'))
+    setToast('One Party dragon has been fully restored.')
   }
 
   const runFromBattle = () => {
@@ -1071,7 +1201,7 @@ export function useGameController() {
     unlockScreenOpen,
     applyUnlocks,
     giveDebugCoins,
-    levelPartyTo45,
+    levelPartyBy10,
     closeUnlockScreen: () => setUnlockScreenOpen(false),
     dismissEvent,
     requestHealing,
@@ -1084,6 +1214,7 @@ export function useGameController() {
     useMove,
     tryCapture,
     buyCaptureOrb,
+    useChampionRest,
     switchDragon,
     runFromBattle,
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getQuestObjective } from './quests'
+import { canChallengeChampion, getQuestObjective } from './quests'
 import type { GameSave } from '../types'
 
 function save(overrides: Partial<GameSave> = {}): GameSave {
@@ -18,6 +18,7 @@ function save(overrides: Partial<GameSave> = {}): GameSave {
     gymProgress: { fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 },
     storyStep: 0,
     darkGangDefeated: false,
+    championDefeated: false,
     currentPlanet: 1,
     mossgroveCaptureBaseline: 0,
     ...overrides,
@@ -133,8 +134,29 @@ describe('quest progression', () => {
       caught: [...readyForAuriel.caught, 'vihaarion', 'hudsorion', 'phurion', 'diegorion'],
       storyStep: 23,
     })
-    expect(legendaryComplete.finished).toBe(true)
+    expect(legendaryComplete.finished).toBe(false)
     expect(legendaryComplete.completed).toBe(25)
+
+    const championComplete = getQuestObjective({
+      ...readyForAuriel,
+      badges: ['Ember', 'Bloom', 'Spark', 'Breeze', 'Tide', 'Frost', 'Eclipse', 'Radiant'],
+      championDefeated: true,
+      caught: [...readyForAuriel.caught, 'vihaarion', 'hudsorion', 'phurion', 'diegorion'],
+      storyStep: 23,
+    })
+    expect(championComplete.finished).toBe(true)
+    expect(championComplete.completed).toBe(27)
+  })
+
+  it('gates Champion Mark behind every badge and legendary Dragon', () => {
+    const ready = save({
+      badges: ['Ember', 'Bloom', 'Spark', 'Breeze', 'Tide', 'Frost', 'Eclipse', 'Radiant'],
+      darkGangDefeated: true,
+      caught: ['embbite', 'vihaarion', 'hudsorion', 'phurion', 'diegorion'],
+    })
+    expect(canChallengeChampion(ready)).toBe(true)
+    expect(canChallengeChampion({ ...ready, caught: ready.caught.filter((id) => id !== 'diegorion') })).toBe(false)
+    expect(canChallengeChampion({ ...ready, darkGangDefeated: false })).toBe(false)
   })
 
   it('distinguishes Jake from the eight gym badges in chapter progression', () => {

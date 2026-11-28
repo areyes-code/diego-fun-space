@@ -47,6 +47,8 @@ function App() {
           event={game.eventQueue[0]}
           currentPlanet={currentPlanet}
           onDismiss={game.dismissEvent}
+          party={game.save.party}
+          onChampionHeal={game.useChampionRest}
         />
       )
     }
@@ -179,7 +181,7 @@ function App() {
           save={game.save}
           onApply={game.applyUnlocks}
           onGiveCoins={game.giveDebugCoins}
-          onLevelParty={game.levelPartyTo45}
+          onLevelParty={game.levelPartyBy10}
           onClose={game.closeUnlockScreen}
         />
       )}

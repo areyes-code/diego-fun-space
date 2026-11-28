@@ -1,16 +1,128 @@
 import { speciesById, typeColors, typeNames } from '../../data'
 import { DragonIcon } from '../DragonIcon'
 import { BadgeIcon } from '../BadgeIcon'
-import type { BattleEvent } from '../../types'
+import type { BattleEvent, DragonInstance } from '../../types'
+import { useEffect, useState, type ReactNode } from 'react'
+import { DragonName } from '../DragonName'
 
 interface EventScreenProps {
   event: BattleEvent
   currentPlanet: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   onDismiss: () => void
+  party: DragonInstance[]
+  onChampionHeal: (instanceId: string) => void
 }
 
-export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProps) {
+function EventContinueButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  const [secondsLeft, setSecondsLeft] = useState(2)
+
+  useEffect(() => {
+    if (secondsLeft <= 0) return
+    const timer = window.setTimeout(() => setSecondsLeft((seconds) => seconds - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [secondsLeft])
+
+  return (
+    <button className="primary-button" type="button" onClick={onClick} disabled={secondsLeft > 0}>
+      {children}{secondsLeft > 0 ? ` · ${secondsLeft}s` : ''}
+    </button>
+  )
+}
+
+export function EventScreen({ event, currentPlanet, onDismiss, party, onChampionHeal }: EventScreenProps) {
   const planetClass = `event-planet-${currentPlanet}`
+
+  if (event.kind === 'championRest') {
+    const [selectedId, setSelectedId] = useState(
+      party.find((dragon) => dragon.hp < dragon.maxHp)?.instanceId ?? party[0]?.instanceId ?? '',
+    )
+    const selectedDragon = party.find((dragon) => dragon.instanceId === selectedId)
+    return (
+      <main className="celebration-screen champion-reveal-screen event-planet-8">
+        <section className="celebration-card champion-card" role="dialog" aria-modal="true" aria-labelledby="champion-rest-title">
+          <p className="eyebrow">Halfway through the championship</p>
+          <h1 id="champion-rest-title">A champion's brief respite</h1>
+          <p>Mark pauses between phases. Choose one Party dragon to restore to full health.</p>
+          <div className="champion-rest-party">
+            {party.map((dragon) => (
+              <button
+                key={dragon.instanceId}
+                type="button"
+                className={selectedId === dragon.instanceId ? 'champion-rest-option selected' : 'champion-rest-option'}
+                onClick={() => setSelectedId(dragon.instanceId)}
+              >
+                <strong><DragonName species={speciesById[dragon.speciesId]} nickname={dragon.nickname} /></strong>
+                <small>{dragon.hp}/{dragon.maxHp} HP</small>
+              </button>
+            ))}
+          </div>
+          <button
+            className="primary-button"
+            type="button"
+            disabled={!selectedDragon}
+            onClick={() => selectedDragon && onChampionHeal(selectedDragon.instanceId)}
+          >
+            Restore selected dragon
+          </button>
+        </section>
+      </main>
+    )
+  }
+
+  if (event.kind === 'championArenaIntro') {
+    return (
+      <main className="celebration-screen champion-arena-intro-screen">
+        <div className="celebration-rays" aria-hidden="true" />
+        <section className="celebration-card champion-arena-intro-card" role="dialog" aria-modal="true" aria-labelledby="champion-arena-intro-title">
+          <p className="eyebrow">The final stage</p>
+          <h1 id="champion-arena-intro-title">The Starcrest Champion Arena</h1>
+          <img
+            className="champion-arena-event-art"
+            src={`${import.meta.env.BASE_URL}assets/characters/mark.png`}
+            alt="Champion Mark"
+          />
+          <p>Beyond the final gates, eight banners rise beneath Luminara's stars. Mark has mastered every dragon type—and now the entire Starcrest System waits to see if you can surpass its greatest champion.</p>
+          <EventContinueButton key={`championArenaIntro-${currentPlanet}`} onClick={onDismiss}>Enter the Champion Arena</EventContinueButton>
+        </section>
+      </main>
+    )
+  }
+
+  if (event.kind === 'championReveal') {
+    return (
+      <main className="celebration-screen champion-reveal-screen event-planet-8">
+        <div className="celebration-rays" aria-hidden="true" />
+        <section className="celebration-card champion-card" role="dialog" aria-modal="true" aria-labelledby="champion-reveal-title">
+          <p className="eyebrow">The four legends have answered</p>
+          <h1 id="champion-reveal-title">Champion Mark awaits</h1>
+          <img className="champion-event-portrait" src="/assets/characters/mark.png" alt="Champion Mark" />
+          <p>The Starcrest legends recognize your journey. Luminara's summit is open—the final challenge against Champion Mark can begin.</p>
+          <EventContinueButton key="championReveal" onClick={onDismiss}>Face Champion Mark</EventContinueButton>
+        </section>
+      </main>
+    )
+  }
+
+  if (event.kind === 'championVictory') {
+    return (
+      <main className="celebration-screen champion-victory-screen event-planet-8">
+        <div className="celebration-rays" aria-hidden="true" />
+        <section className="celebration-card champion-card" role="dialog" aria-modal="true" aria-labelledby="champion-victory-title">
+          <p className="eyebrow">A new Starcrest legend</p>
+          <h1 id="champion-victory-title">Champion Mark defeated!</h1>
+          <div className="champion-crowning-frame">
+            <img
+              className="champion-crowning-scene"
+              src="/assets/characters/champion-crowning.png"
+              alt="Champion Mark offering the Starcrest crown to the new champion"
+            />
+          </div>
+          <p>Mark offers you the Starcrest crown. Your eight badges, four legendary companions, and unbroken journey have made you the new Champion of the Starcrest System.</p>
+          <EventContinueButton key="championVictory" onClick={onDismiss}>Claim the Starcrest crown</EventContinueButton>
+        </section>
+      </main>
+    )
+  }
 
   if (event.kind === 'legendaryReveal') {
     return (
@@ -23,7 +135,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <span>?</span><span>?</span><span>?</span><span>?</span>
           </div>
           <p>Auriel reveals a final truth: Champion Mark will face you only after you capture the four legendary Dragons. Their names and hiding places remain unknown—continue exploring the Starcrest System.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Begin the legendary quest</button>
+          <EventContinueButton key="legendaryReveal" onClick={onDismiss}>Begin the legendary quest</EventContinueButton>
         </section>
       </main>
     )
@@ -45,7 +157,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <span>Legendary</span>
           </div>
           <p>{species.description} It will not faint, but it may escape if the capture fails.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Face the legend</button>
+          <EventContinueButton key={`legendaryEncounter-${event.speciesId}`} onClick={onDismiss}>Face the legend</EventContinueButton>
         </section>
       </main>
     )
@@ -70,7 +182,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <span>Story encounter</span>
           </div>
           <p>{species.name}, a mysterious Light dragon rarely seen on this planet, has chosen to reveal itself. It will not faint—earn its trust by weakening it, then catch it.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Face {species.name}</button>
+          <EventContinueButton key={`lightEncounter-${event.speciesId}`} onClick={onDismiss}>Face {species.name}</EventContinueButton>
         </section>
       </main>
     )
@@ -98,7 +210,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             </div>
           </div>
           <p>{after.description}</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Amazing!</button>
+          <EventContinueButton key={`evolution-${event.afterId}`} onClick={onDismiss}>Amazing!</EventContinueButton>
         </section>
       </main>
     )
@@ -124,9 +236,9 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <span>{event.joinedParty ? 'Added to party' : 'Saved to the Dragon Dex'}</span>
           </div>
           <p>{caughtSpecies.description}</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>
+          <EventContinueButton key={`catch-${event.speciesId}`} onClick={onDismiss}>
             {event.joinedParty ? 'Welcome aboard!' : 'See my team'}
-          </button>
+          </EventContinueButton>
         </section>
       </main>
     )
@@ -148,7 +260,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <span>{event.attempts} {event.attempts === 1 ? 'catch try' : 'catch tries'}</span>
           </div>
           <p>{escapedSpecies.name} found an opening and darted out of sight. A fresh encounter could give you another chance.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Back to exploring</button>
+          <EventContinueButton key={`escape-${event.speciesId}`} onClick={onDismiss}>Back to exploring</EventContinueButton>
         </section>
       </main>
     )
@@ -167,7 +279,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
           </div>
           <h2>The Dark Gang is over</h2>
           <p>Jake's strongest dragons could not stop you. Umbralis is free from the gang at last—and one major obstacle between you and Champion Mark is gone.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Restore peace to Umbralis</button>
+          <EventContinueButton key="jakeVictory" onClick={onDismiss}>Restore peace to Umbralis</EventContinueButton>
         </section>
       </main>
     )
@@ -183,7 +295,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
             <img src="/assets/map-locations/umbralis/jake-fortress.png" alt="" />
           </div>
           <p>The Eclipse Badge opens the way, but your journey is not finished on Umbralis. Jake, leader of the Dark Gang, is waiting in the fortress above. Defeat him before continuing toward Luminara.</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>Find Jake's fortress</button>
+          <EventContinueButton key="jakeReveal" onClick={onDismiss}>Find Jake's fortress</EventContinueButton>
         </section>
       </main>
     )
@@ -204,7 +316,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
           <p>{event.fortress
             ? 'With the Eclipse Badge earned, the fortress gates open. Defeat Jake and end the Dark Gang’s threat to Umbralis.'
             : `${event.captainName} has cornered you during your wild exploration. Defeat the Gang's team to escape safely.`}</p>
-          <button className="primary-button" type="button" onClick={onDismiss}>{event.fortress ? 'Challenge Jake' : 'Face the Dark Gang'}</button>
+          <EventContinueButton key={`ambush-${event.captainName}`} onClick={onDismiss}>{event.fortress ? 'Challenge Jake' : 'Face the Dark Gang'}</EventContinueButton>
         </section>
       </main>
     )
@@ -238,7 +350,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
           ) : badgeType === 'water' ? (
             <span className="badge-wave"><BadgeIcon type="water" size={47} /></span>
           ) : badgeType === 'ice' ? (
-            <span className="badge-snowflake"><BadgeIcon type="ice" size={48} /></span>
+            <span className="badge-snowflake"><BadgeIcon type="ice" size={52} /></span>
           ) : badgeType === 'dark' ? (
             <span className="badge-eclipse"><BadgeIcon type="dark" size={46} /></span>
           ) : (
@@ -261,7 +373,7 @@ export function EventScreen({ event, currentPlanet, onDismiss }: EventScreenProp
                     : badgeType === 'dark'
                       ? 'Umbralis recognizes your courage in the dark. Luminara now shines in the Starcrest System.'
                       : 'Luminara recognizes your compassion. The path to the champion can finally begin.'}</p>
-        <button className="primary-button" type="button" onClick={onDismiss}>Add to my badges</button>
+        <EventContinueButton key={`badge-${event.badge}`} onClick={onDismiss}>Add to my badges</EventContinueButton>
       </section>
     </main>
   )

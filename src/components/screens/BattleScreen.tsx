@@ -60,8 +60,10 @@ export function BattleScreen({
 
   const activeSpecies = speciesById[active.speciesId]
   const enemySpecies = speciesById[battle.enemy.speciesId]
-  const fixedBattleVariant = battle.kind === 'gang' || battle.kind === 'jakeBoss'
-    ? 'fixed-gang-dark'
+  const fixedBattleVariant = battle.kind === 'champion'
+    ? 'fixed-champion-luminara'
+    : battle.kind === 'gang' || battle.kind === 'jakeBoss'
+      ? 'fixed-gang-dark'
     : battle.kind === 'fireGym'
       ? 'fixed-gym-emberfall'
       : battle.kind === 'grassGym'
@@ -93,8 +95,10 @@ export function BattleScreen({
                           : save.currentPlanet === 7
                             ? 'fixed-wild-umbralis'
                             : 'fixed-wild-luminara'
-  const battleBackgroundClass = battle.kind === 'gang' || battle.kind === 'jakeBoss'
-    ? 'battle-gang-dark'
+  const battleBackgroundClass = battle.kind === 'champion'
+    ? 'battle-champion-luminara'
+    : battle.kind === 'gang' || battle.kind === 'jakeBoss'
+      ? 'battle-gang-dark'
     : battle.kind === 'fireGym'
       ? 'battle-gym-emberfall'
       : battle.kind === 'grassGym'
@@ -130,12 +134,12 @@ export function BattleScreen({
   return (
     <main className={`${screenShake ? 'battle-screen shake' : 'battle-screen'} ${battleBackgroundClass} fixed-battle`}>
       <header className="battle-header">
-        {battle.kind !== 'gang' && (
-          <button className="icon-button" type="button" onClick={onRun} aria-label="Leave battle">×</button>
+        {battle.kind !== 'gang' && battle.kind !== 'jakeBoss' && battle.kind !== 'champion' && (
+          <button className="icon-button" type="button" onClick={onRun} disabled={busy} aria-label="Leave battle">×</button>
         )}
         <div>
-          <span>{battle.kind === 'legendaryEncounter' ? 'Legendary Dragon Encounter' : battle.kind === 'lightEncounter' ? 'Rare Light Encounter' : `${battle.enemyName} Battle`}</span>
-          {battle.kind !== 'wild' && battle.kind !== 'lightEncounter' && battle.kind !== 'legendaryEncounter' && <strong>{battle.kind === 'jakeBoss' ? 'Dark Gang Fortress' : battle.kind === 'gang' ? 'Dark Gang' : battle.trainerPhase === 2 ? 'Gym Leader' : `Gym Trainer ${(battle.trainerPhase ?? 0) + 1}`}</strong>}
+          <span>{battle.kind === 'champion' ? 'Starcrest Championship' : battle.kind === 'legendaryEncounter' ? 'Legendary Dragon Encounter' : battle.kind === 'lightEncounter' ? 'Rare Light Encounter' : `${battle.enemyName} Battle`}</span>
+          {battle.kind !== 'wild' && battle.kind !== 'lightEncounter' && battle.kind !== 'legendaryEncounter' && <strong>{battle.kind === 'champion' ? 'Champion Mark' : battle.kind === 'jakeBoss' ? 'Dark Gang Fortress' : battle.kind === 'gang' ? 'Dark Gang' : battle.trainerPhase === 2 ? 'Gym Leader' : `Gym Trainer ${(battle.trainerPhase ?? 0) + 1}`}</strong>}
         </div>
       </header>
       <section className="battle-arena fixed-battle-arena">
@@ -144,8 +148,10 @@ export function BattleScreen({
           <span className="battle-platform player-platform" aria-hidden="true" />
           <div className="enemy-side">
             <div className="battle-status enemy-status">
-              <strong>{enemySpecies.name}</strong>
-              <span>Lv. {battle.enemy.level}</span>
+              <div className="battle-status-heading">
+                <strong>{enemySpecies.name}</strong>
+                <span>Lv. {battle.enemy.level}</span>
+              </div>
               <HealthBar current={battle.enemy.hp} max={battle.enemy.maxHp} />
               {battle.kind !== 'wild' && battle.enemyTeam.length > 1 ? (
                 <div className="enemy-team-strip" aria-label="Opponent team">
@@ -165,18 +171,34 @@ export function BattleScreen({
                 </div>
               ) : null}
             </div>
-            <DragonIcon species={enemySpecies} size={210} battleMode />
+            {busy && <span className="battle-turn-badge opponent-turn">Opponent's turn</span>}
+            <DragonIcon
+              key={`enemy-${battle.enemy.instanceId}`}
+              className="battle-switch-in enemy-switch-in"
+              species={enemySpecies}
+              size={210}
+              battleMode
+            />
           </div>
           <div className="player-side">
-            <DragonIcon species={activeSpecies} size={210} battleMode />
+            <DragonIcon
+              key={`player-${active.instanceId}`}
+              className="battle-switch-in player-switch-in"
+              species={activeSpecies}
+              size={210}
+              battleMode
+            />
             <div className="battle-status player-status">
-              <strong>
-                <DragonName species={activeSpecies} nickname={active.nickname} />
-              </strong>
-              <span>Lv. {active.level}</span>
+              <div className="battle-status-heading">
+                <strong>
+                  <DragonName species={activeSpecies} nickname={active.nickname} />
+                </strong>
+                <span>Lv. {active.level}</span>
+              </div>
               <HealthBar current={active.hp} max={active.maxHp} />
               <XpBar xp={active.xp} level={active.level} />
             </div>
+            {!busy && !battle.finished && <span className="battle-turn-badge player-turn">Your turn</span>}
           </div>
         </div>
       </section>
@@ -229,7 +251,7 @@ export function BattleScreen({
                   </button>
                 </div>
               )}
-              {battle.kind !== 'jakeBoss' && (
+              {battle.kind !== 'jakeBoss' && battle.kind !== 'champion' && (
                 <button type="button" className="run-button" onClick={onRun} disabled={busy}>
                   {battle.kind === 'gang' ? 'Run · 10 Coins' : 'Run'}
                 </button>
@@ -245,6 +267,7 @@ export function BattleScreen({
                     className={index === activePartyIndex ? 'team-slot active' : dragon.hp <= 0 ? 'team-slot fainted' : 'team-slot'}
                     onClick={() => onSwitch(index)}
                     disabled={battle.finished || dragon.hp <= 0 || busy}
+                    title={battle.playerSwitchLocked ? 'Attack before switching again' : undefined}
                   >
                     <span className="team-slot-dot" style={{ background: typeColors[species.type] }} />
                     <strong>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDragon, dragonSpecies } from '../data'
-import { applyAttackExperience, doesLightEncounterAppear, doesWildDragonRunAway, evolveInstance, gainExperience, getCaptureChance, getLegendaryEncounter, getLightEncounter, getLightEncounterPlanet, getOpponentTeam, getWildEncounter, getWildEncounterLevel, isDarkGangAmbush, resolveAttack, resolveCaptureAttempt } from './battle'
+import { applyAttackExperience, doesLightEncounterAppear, doesWildDragonRunAway, evolveInstance, gainExperience, getCaptureChance, getChampionCounterIndex, getLegendaryEncounter, getLightEncounter, getLightEncounterPlanet, getOpponentTeam, getWildEncounter, getWildEncounterLevel, isDarkGangAmbush, resolveAttack, resolveCaptureAttempt } from './battle'
 import { speciesById } from '../data'
 
 describe('battle rules', () => {
@@ -104,6 +104,18 @@ describe('battle rules', () => {
     expect(gained.xp).toBe(10)
   })
 
+  it('caps stage-3 non-legendary dragons at level 59', () => {
+    const regular = createDragon('ashrex', 80)
+    const legendary = createDragon('vihaarion', 80)
+    expect(regular.level).toBe(59)
+    expect(regular.attack).toBe(8 + 59 * 2 + 3)
+    expect(legendary.level).toBe(80)
+
+    const capped = { ...createDragon('ashrex', 59), xp: 0 }
+    const gained = gainExperience(capped, 10000)
+    expect(gained.level).toBe(59)
+  })
+
   it('preserves identity and nickname when evolving', () => {
     const dragon = { ...createDragon('embbite', 8), nickname: 'Spark' }
     const evolution = evolveInstance(dragon)
@@ -137,6 +149,31 @@ describe('battle rules', () => {
     expect(team.every((dragon) => speciesById[dragon.speciesId].type === 'dark')).toBe(true)
     expect(team.at(-1)?.speciesId).toBe('umbrawyrm')
     expect(team.at(-1)?.level).toBe(42)
+  })
+
+  it('gives Champion Mark an eight-dragon, one-per-type finale', () => {
+    const rolls = [0.99, 0, 0.99, 0, 0.99, 0, 0.99]
+    const team = getOpponentTeam('champion', 2, 1, () => rolls.shift()!)
+    expect(team).toHaveLength(8)
+    expect(team.every((dragon) => dragon.level === 59)).toBe(true)
+    expect(team.every((dragon) => dragon.moves.some((move) => move.power >= 34 && move.power <= 38))).toBe(true)
+    expect(team.find((dragon) => dragon.speciesId === 'radianthalo')?.moves.some((move) => move.power === 52)).toBe(true)
+    expect(new Set(team.map((dragon) => speciesById[dragon.speciesId].type))).toEqual(
+      new Set(['fire', 'grass', 'electric', 'cloud', 'water', 'ice', 'dark', 'light']),
+    )
+    expect(team.map((dragon) => speciesById[dragon.speciesId].type)).not.toEqual([
+      'fire', 'grass', 'electric', 'cloud', 'water', 'ice', 'dark', 'light',
+    ])
+    expect(team.every((dragon) => speciesById[dragon.speciesId].stage === 3)).toBe(true)
+  })
+
+  it('has Champion Mark counter the active player dragon', () => {
+    const team = getOpponentTeam('champion', 2, 1, () => 0.5)
+    expect(getChampionCounterIndex(team, createDragon('spriglet', 59))).toBe(
+      team.findIndex((dragon) => speciesById[dragon.speciesId].type === 'fire'),
+    )
+    team.forEach((dragon) => { dragon.hp = 0 })
+    expect(getChampionCounterIndex(team, createDragon('spriglet', 59))).toBe(-1)
   })
 
   it('scales Gang ambushes from the highest unlocked planet', () => {

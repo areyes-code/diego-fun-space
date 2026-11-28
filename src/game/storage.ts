@@ -4,7 +4,7 @@ import { normalizeCoins } from './economy'
 import { createInstanceId } from './registration'
 
 export const SAVE_KEY = 'starcrest-dragons-save-v1'
-export const SAVE_VERSION = 4
+export const SAVE_VERSION = 5
 
 const validPlanetIds = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const
 
@@ -58,6 +58,8 @@ export function migrateSave(parsed: Partial<GameSave> & { bench?: DragonInstance
     },
     storyStep: parsed.storyStep ?? 0,
     darkGangDefeated: parsed.darkGangDefeated ?? false,
+    championDefeated: parsed.championDefeated ?? false,
+    championArenaVisited: parsed.championArenaVisited ?? false,
     currentPlanet: validPlanetIds.includes(parsed.currentPlanet as typeof validPlanetIds[number])
       ? parsed.currentPlanet!
       : 1,

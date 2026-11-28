@@ -6,6 +6,7 @@ export interface UnlockOptions {
   badges: string[]
   allDragons: boolean
   jakeDefeated: boolean
+  championDefeated: boolean
   lightEncountersCaught: boolean
   legendaryDragonsCaught: boolean
 }
@@ -28,6 +29,7 @@ export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onClose
     badges: [...save.badges],
     allDragons: false,
     jakeDefeated: save.darkGangDefeated,
+    championDefeated: save.championDefeated,
     lightEncountersCaught: (save.lightEncountersCaught?.length ?? 0) === 4,
     legendaryDragonsCaught: ['vihaarion', 'hudsorion', 'phurion', 'diegorion'].every((id) => save.caught.includes(id)),
   })
@@ -64,6 +66,10 @@ export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onClose
             <span><strong>Jake defeated</strong><small>Toggle off to make Jake's fortress battle available again.</small></span>
           </label>
           <label>
+            <input type="checkbox" checked={options.championDefeated} onChange={() => toggle('championDefeated')} />
+            <span><strong>Champion Mark defeated</strong><small>Toggle off to make the Starcrest Championship available again.</small></span>
+          </label>
+          <label>
             <input type="checkbox" checked={options.lightEncountersCaught} onChange={() => toggle('lightEncountersCaught')} />
             <span><strong>Complete Light encounters</strong><small>Prevent the four rare encounter checks from appearing.</small></span>
           </label>
@@ -96,7 +102,7 @@ export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onClose
         </div>
         <div className="unlock-actions">
           <button className="secondary-button unlock-coins-button" type="button" onClick={onGiveCoins}>Give 1,000 Coins</button>
-          <button className="secondary-button unlock-level-button" type="button" onClick={onLevelParty}>Party → Level 45</button>
+          <button className="secondary-button unlock-level-button" type="button" onClick={onLevelParty}>Party +10 levels</button>
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
           <button className="primary-button" type="button" onClick={() => onApply(options)}>Apply selected</button>
         </div>

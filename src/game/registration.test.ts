@@ -31,6 +31,7 @@ function makeSave(overrides: Partial<GameSave> = {}): GameSave {
     gymProgress: { fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 },
     storyStep: 0,
     darkGangDefeated: false,
+    championDefeated: false,
     currentPlanet: 1,
     mossgroveCaptureBaseline: 0,
     ...overrides,
@@ -101,8 +102,10 @@ describe('save migration', () => {
       crowns: 35,
     } as Partial<GameSave> & { bench: ReturnType<typeof createDragon>[]; crowns: number })
 
-    expect(migrated.saveVersion).toBe(4)
+    expect(migrated.saveVersion).toBe(5)
     expect(migrated.coins).toBe(35)
+    expect(migrated.championDefeated).toBe(false)
+    expect(migrated.championArenaVisited).toBe(false)
     expect(migrated.reserve).toEqual([legacyReserveDragon])
     expect(migrated.captureCounts.embbite).toBe(1)
     expect(migrated.gymProgress).toEqual({ fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 })
@@ -111,6 +114,10 @@ describe('save migration', () => {
 
   it('repairs invalid current planet indices during migration', () => {
     expect(migrateSave({ ...makeSave(), currentPlanet: 99 } as unknown as Partial<GameSave>).currentPlanet).toBe(1)
+  })
+
+  it('preserves a completed Champion Arena introduction during migration', () => {
+    expect(migrateSave(makeSave({ championArenaVisited: true })).championArenaVisited).toBe(true)
   })
 })
 

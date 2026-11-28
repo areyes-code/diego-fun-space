@@ -5,6 +5,7 @@ interface DragonIconProps {
   size?: number
   silhouette?: boolean
   battleMode?: boolean
+  className?: string
 }
 
 export function DragonIcon({
@@ -12,6 +13,7 @@ export function DragonIcon({
   size = 180,
   silhouette = false,
   battleMode = false,
+  className,
 }: DragonIconProps) {
   const src = `${import.meta.env.BASE_URL}assets/dragons/dragon-${String(species.dexNo).padStart(3, '0')}.png`
 
@@ -19,6 +21,7 @@ export function DragonIcon({
     <img
       className={[
         'dragon-icon',
+        className ?? '',
         battleMode ? 'dragon-cutout' : '',
         silhouette ? 'dragon-silhouette' : '',
       ].filter(Boolean).join(' ')}

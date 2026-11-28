@@ -29,5 +29,5 @@ interface BadgeIconProps {
 
 export function BadgeIcon({ type, size = 24, className }: BadgeIconProps) {
   const Icon = badgeIcons[type]
-  return <Icon size={size} weight="fill" className={className} aria-hidden="true" />
+  return <Icon size={size} weight={type === 'ice' ? 'bold' : 'fill'} className={className} aria-hidden="true" />
 }

@@ -44,7 +44,7 @@ export function GameHeader({ badgeNames, badges, coins, onHome }: GameHeaderProp
                   title={earned ? `${badgeNames[index]} Badge earned` : 'Undiscovered badge'}
                   aria-label={earned ? `${badgeNames[index]} Badge earned` : 'Undiscovered badge'}
                 >
-                  {earned ? <BadgeIcon type={badgeTypes[index]} size={15} /> : '?'}
+                  {earned ? <BadgeIcon type={badgeTypes[index]} size={index === 5 ? 18 : 15} /> : '?'}
                 </span>
               )
             })()

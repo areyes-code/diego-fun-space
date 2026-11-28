@@ -48,7 +48,10 @@ export function gainExperience(dragon: DragonInstance, amount: number): DragonIn
   let attack = dragon.attack
   let defense = dragon.defense
 
-  while (xp >= level * 10) {
+  const species = speciesById[dragon.speciesId]
+  const isLegendary = legendaryDragonIds.includes(species.id as typeof legendaryDragonIds[number])
+  const maxLevel = !isLegendary && species.stage === 3 ? 59 : Number.POSITIVE_INFINITY
+  while (xp >= level * 10 && level < maxLevel) {
     xp -= level * 10
     level += 1
     maxHp += 5
@@ -186,7 +189,7 @@ export function getLegendaryEncounter(
   return { speciesId, level: speciesId === 'diegorion' ? 70 : 60 }
 }
 
-export type TrainerBattleKind = 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss'
+export type TrainerBattleKind = 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss' | 'champion'
 
 export function applyAttackExperience(dragon: DragonInstance, damageDealt: number): {
   instance: DragonInstance
@@ -199,10 +202,26 @@ export function applyAttackExperience(dragon: DragonInstance, damageDealt: numbe
   return { instance: evolution?.instance ?? instance, evolution, xpGain }
 }
 
+export function getChampionCounterIndex(team: DragonInstance[], opponent: DragonInstance): number {
+  const opponentType = speciesById[opponent.speciesId].type
+  let bestIndex = -1
+  let bestEffectiveness = -1
+  team.forEach((dragon, index) => {
+    if (dragon.hp <= 0) return
+    const effectiveness = getEffectiveness(speciesById[dragon.speciesId].type, opponentType)
+    if (effectiveness > bestEffectiveness) {
+      bestEffectiveness = effectiveness
+      bestIndex = index
+    }
+  })
+  return bestIndex
+}
+
 export function getOpponentTeam(
   kind: TrainerBattleKind,
   phase: 0 | 1 | 2 = 2,
   gangProgressPlanet: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 = 1,
+  roll: () => number = Math.random,
 ): DragonInstance[] {
   if (kind === 'fireGym') {
     const teams = [
@@ -275,6 +294,64 @@ export function getOpponentTeam(
       createDragon('noctilith', 38),
       createDragon('umbrawyrm', 42),
     ]
+  }
+  if (kind === 'champion') {
+    const championSpecies = ['ashrex', 'groveclaw', 'shockfuzz', 'nimbusdancer', 'aeroquell', 'frostdrake', 'phantomcrest', 'radianthalo']
+    for (let index = championSpecies.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(roll() * (index + 1))
+      ;[championSpecies[index], championSpecies[swapIndex]] = [championSpecies[swapIndex], championSpecies[index]]
+    }
+    const championMoveSets: Record<string, [Move, Move, Move]> = {
+      ashrex: [
+        { name: 'Champion Flare', type: 'fire', power: 36, accuracy: 95 },
+        { name: 'Starcrest Inferno', type: 'fire', power: 38, accuracy: 90 },
+        { name: 'Crownfire', type: 'fire', power: 30, accuracy: 100 },
+      ],
+      groveclaw: [
+        { name: 'Champion Canopy', type: 'grass', power: 35, accuracy: 95 },
+        { name: 'Worldroot Strike', type: 'grass', power: 38, accuracy: 90 },
+        { name: 'Crestbloom', type: 'grass', power: 30, accuracy: 100 },
+      ],
+      shockfuzz: [
+        { name: 'Champion Voltage', type: 'electric', power: 36, accuracy: 95 },
+        { name: 'Starcrest Thunder', type: 'electric', power: 38, accuracy: 90 },
+        { name: 'Royal Static', type: 'electric', power: 31, accuracy: 100 },
+      ],
+      nimbusdancer: [
+        { name: 'Champion Tempest', type: 'cloud', power: 35, accuracy: 95 },
+        { name: 'Crownstorm', type: 'cloud', power: 37, accuracy: 92 },
+        { name: 'Skycrest Gust', type: 'cloud', power: 31, accuracy: 100 },
+      ],
+      aeroquell: [
+        { name: 'Champion Torrent', type: 'water', power: 36, accuracy: 95 },
+        { name: 'Starcrest Current', type: 'water', power: 38, accuracy: 90 },
+        { name: 'Royal Wave', type: 'water', power: 31, accuracy: 100 },
+      ],
+      frostdrake: [
+        { name: 'Champion Blizzard', type: 'ice', power: 35, accuracy: 95 },
+        { name: 'Crownfrost', type: 'ice', power: 38, accuracy: 90 },
+        { name: 'Royal Glacier', type: 'ice', power: 31, accuracy: 100 },
+      ],
+      phantomcrest: [
+        { name: 'Champion Eclipse', type: 'dark', power: 36, accuracy: 95 },
+        { name: 'Starcrest Shadow', type: 'dark', power: 38, accuracy: 90 },
+        { name: 'Royal Veil', type: 'dark', power: 31, accuracy: 100 },
+      ],
+      radianthalo: [
+        { name: 'Champion Radiance', type: 'light', power: 38, accuracy: 95 },
+        { name: 'Starcrest Ascension', type: 'light', power: 52, accuracy: 88 },
+        { name: 'Final Halo', type: 'light', power: 34, accuracy: 100 },
+      ],
+    }
+    return championSpecies.map((speciesId) => {
+      const dragon = createDragon(speciesId, 59)
+      return {
+        ...dragon,
+        attack: Math.round(dragon.attack * 1.05),
+        defense: Math.round(dragon.defense * 1.05),
+        moves: [...championMoveSets[speciesId]],
+      }
+    })
   }
   const gangTeams = [
     [['shadee', 7]],

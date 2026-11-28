@@ -79,7 +79,7 @@ export function OpeningStory({ save, onFinish }: OpeningStoryProps) {
               {badges.map(([id, type, name]) => (
                 <div className="story-route-badge" key={id}>
                   <span className={`story-earned-badge badge-${type}`}>
-                    <BadgeIcon type={type} size={32} className="story-badge-symbol" />
+                    <BadgeIcon type={type} size={type === 'ice' ? 36 : 32} className="story-badge-symbol" />
                   </span>
                   <strong>{name}</strong>
                   <small>{type}</small>

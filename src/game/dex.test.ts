@@ -20,6 +20,7 @@ function saveWithStates(): GameSave {
     gymProgress: { fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 },
     storyStep: 0,
     darkGangDefeated: false,
+    championDefeated: false,
     currentPlanet: 1,
     mossgroveCaptureBaseline: 0,
   }

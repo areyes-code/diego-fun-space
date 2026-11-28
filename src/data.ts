@@ -272,16 +272,18 @@ export function getEffectiveness(moveType: DragonType, enemyType: DragonType): n
 
 export function createDragon(speciesId: string, level: number): DragonInstance {
   const species = speciesById[speciesId]
-  const maxHp = 32 + level * 4 + species.stage * 3
+  const isLegendary = ['vihaarion', 'hudsorion', 'phurion', 'diegorion'].includes(speciesId)
+  const effectiveLevel = species.stage === 3 && !isLegendary ? Math.min(level, 59) : level
+  const maxHp = 32 + effectiveLevel * 4 + species.stage * 3
   return {
     instanceId: createInstanceId(),
     speciesId,
-    level,
+    level: effectiveLevel,
     xp: 0,
     hp: maxHp,
     maxHp,
-    attack: 8 + level * 2 + species.stage,
-    defense: 7 + level * 2,
+    attack: 8 + effectiveLevel * 2 + species.stage,
+    defense: 7 + effectiveLevel * 2,
     moves: [...(legendaryMoves[speciesId] ?? moves[species.type])],
   }
 }

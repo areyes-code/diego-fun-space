@@ -55,6 +55,7 @@ export function getBattleReward(kind: BattleState['kind'], leaderBattle = false)
   if (kind === 'wild' || kind === 'lightEncounter') return 0
   if (kind === 'gang') return 30
   if (kind === 'jakeBoss') return 100
+  if (kind === 'champion') return 200
   return leaderBattle ? 60 : 30
 }
 

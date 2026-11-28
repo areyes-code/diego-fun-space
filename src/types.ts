@@ -49,7 +49,7 @@ export interface DragonInstance {
 }
 
 export interface BattleState {
-  kind: 'wild' | 'lightEncounter' | 'legendaryEncounter' | 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss'
+  kind: 'wild' | 'lightEncounter' | 'legendaryEncounter' | 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss' | 'champion'
   trainerPhase?: 0 | 1 | 2
   enemy: DragonInstance
   enemyTeam: DragonInstance[]
@@ -60,6 +60,8 @@ export interface BattleState {
   won: boolean
   caught: boolean
   catchAttempts: number
+  playerSwitchLocked?: boolean
+  championRestUsed?: boolean
 }
 
 export interface BattleLogEntry {
@@ -75,6 +77,10 @@ export type BattleEvent =
   | { kind: 'legendaryEncounter'; speciesId: string }
   | { kind: 'jakeVictory' }
   | { kind: 'jakeReveal' }
+  | { kind: 'championReveal' }
+  | { kind: 'championArenaIntro' }
+  | { kind: 'championVictory' }
+  | { kind: 'championRest' }
   | { kind: 'catch'; speciesId: string; joinedParty: boolean }
   | { kind: 'escape'; speciesId: string; attempts: number }
   | { kind: 'ambush'; captainName: string; fortress?: boolean }
@@ -101,6 +107,8 @@ export interface GameSave {
   }
   storyStep: number
   darkGangDefeated: boolean
+  championDefeated: boolean
+  championArenaVisited?: boolean
   coins: number
   inventory: Record<CaptureOrbId, number>
   currentPlanet: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8

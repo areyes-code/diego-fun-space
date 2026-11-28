@@ -1,6 +1,7 @@
 import type { GameSave, View } from '../../types'
 import { MapLocationCard } from '../MapLocationCard'
 import { QuestCard } from '../QuestCard'
+import { canChallengeChampion } from '../../game/quests'
 
 interface TownScreenProps {
   save: GameSave
@@ -38,7 +39,7 @@ interface PlanetScreenProps {
   planet: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   onViewChange: (view: View) => void
   onWildBattle: (planet: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8) => void
-  onTrainerBattle: (kind: 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss') => void
+  onTrainerBattle: (kind: 'fireGym' | 'grassGym' | 'electricGym' | 'cloudGym' | 'waterGym' | 'iceGym' | 'darkGym' | 'lightGym' | 'gang' | 'jakeBoss' | 'champion') => void
   onHeal: () => void
   onMarket: () => void
   onToast: (message: string) => void
@@ -357,6 +358,31 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
         <MapLocationCard className="planet-location-card healing-location" artSrc="/assets/map-locations/luminara/healing.png" artAlt="Luminara healing center" eyebrow="Healing Center" title="Rest your team" onClick={onHeal} />
         <MapLocationCard className="planet-location-card market-location" artSrc="/assets/map-locations/luminara/market.png" artAlt="Luminara sacred market" eyebrow="Market" title="Browse Items" onClick={onMarket} />
         <MapLocationCard className="planet-location-card portal-location" artSrc="/assets/map-locations/luminara/portal.png" artAlt="Portal to other planets" eyebrow="Travel" title="Planet Map" onClick={() => onViewChange('map')} />
+        <MapLocationCard
+          className={save.championDefeated
+            ? 'planet-location-card champion-location completed'
+            : canChallengeChampion(save)
+              ? 'planet-location-card champion-location'
+              : 'planet-location-card champion-location locked'}
+          artSrc="/assets/map-locations/luminara/champion-arena.png"
+          artAlt="Starcrest Champion Arena"
+          eyebrow={!save.championDefeated && canChallengeChampion(save) ? 'Final challenge' : undefined}
+          title="Champion Arena"
+          disabled={save.championDefeated || !canChallengeChampion(save)}
+          onClick={() => onTrainerBattle('champion')}
+        />
+        {save.championDefeated && (
+          <div className="player-champion-monument">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/characters/champion-player.png`}
+              alt={`${save.playerName}, the new Champion of Starcrest`}
+            />
+            <div className="player-champion-caption">
+              <span>New Champion of Starcrest!</span>
+              <strong>{save.playerName}</strong>
+            </div>
+          </div>
+        )}
       </div>
       <QuestCard save={save} />
     </section>
