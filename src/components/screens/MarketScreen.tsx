@@ -1,6 +1,7 @@
 import type { GameSave } from '../../types'
 import { captureOrbs, normalizeCoins, type CaptureOrbId } from '../../game/economy'
 import { CoinVertical, CompassRose } from '@phosphor-icons/react'
+import { assetUrl } from '../../assets'
 
 interface MarketScreenProps {
   save: GameSave
@@ -32,7 +33,7 @@ export function MarketScreen({ save, planet, planetName, onBuy, onClose }: Marke
       aria-modal="true"
       aria-labelledby="market-title"
       style={{
-        backgroundImage: `linear-gradient(135deg, rgba(20, 31, 35, 0.9), rgba(15, 22, 29, 0.68)), url('/assets/map-locations/${artwork}/market.png')`,
+        backgroundImage: `linear-gradient(135deg, rgba(20, 31, 35, 0.9), rgba(15, 22, 29, 0.68)), url("${assetUrl(`assets/map-locations/${artwork}/market.png`)}")`,
       }}
     >
       <button className="market-close icon-button" type="button" onClick={onClose} aria-label="Leave market">×</button>

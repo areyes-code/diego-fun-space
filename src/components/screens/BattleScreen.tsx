@@ -7,12 +7,13 @@ import { DragonName } from '../DragonName'
 import { HealthBar, XpBar } from '../StatusBars'
 import { captureOrbs, type CaptureOrbId } from '../../game/economy'
 import { CompassRose } from '@phosphor-icons/react'
+import { assetUrl } from '../../assets'
 
 function GenericDragonIcon() {
   return (
     <img
       className="generic-dragon-icon"
-      src={`${import.meta.env.BASE_URL}assets/dragons/dragon-001.png`}
+      src={assetUrl('assets/dragons/dragon-001.png')}
       width={28}
       height={28}
       alt=""

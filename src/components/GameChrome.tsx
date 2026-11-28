@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { CoinVertical, Planet, ScanSmiley, Strategy } from '@phosphor-icons/react'
 import { BadgeIcon } from './BadgeIcon'
 import { normalizeCoins } from '../game/economy'
+import { assetUrl } from '../assets'
 
 interface GameHeaderProps {
   badgeNames: string[]
@@ -20,7 +21,7 @@ export function GameHeader({ badgeNames, badges, coins, onHome }: GameHeaderProp
       <button className="brand-button" type="button" onClick={onHome}>
         <img
           className="brand-mark"
-          src={`${import.meta.env.BASE_URL}favicon.svg`}
+          src={assetUrl('favicon.svg')}
           width={42}
           height={42}
           alt=""

@@ -1,3 +1,5 @@
+import { assetUrl } from '../assets'
+
 interface MapLocationCardProps {
   eyebrow?: string
   title: string
@@ -25,9 +27,7 @@ export function MapLocationCard({
   baseClassName = 'map-location',
   disabled = false,
 }: MapLocationCardProps) {
-  const resolvedArtSrc = artSrc?.startsWith('/')
-    ? `${import.meta.env.BASE_URL}${artSrc.slice(1)}`
-    : artSrc
+  const resolvedArtSrc = artSrc ? assetUrl(artSrc) : undefined
 
   return (
     <button className={`${baseClassName} ${className}`} type="button" onClick={onClick} disabled={disabled}>

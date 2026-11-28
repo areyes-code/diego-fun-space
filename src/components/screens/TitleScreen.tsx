@@ -1,5 +1,6 @@
 import { DragonIcon } from '../DragonIcon'
 import { speciesById, typeColors, typeNames } from '../../data'
+import { assetUrl } from '../../assets'
 
 interface TitleScreenProps {
   playerName: string
@@ -17,7 +18,7 @@ export function TitleScreen({ playerName, selectedStarter, onNameChange, onStart
       <section className="title-card">
         <div className="title-app-icon">
           <img
-            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            src={assetUrl('favicon.svg')}
             alt="Starcrest Dragons app icon"
             width={150}
             height={150}

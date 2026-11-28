@@ -4,6 +4,7 @@ import { speciesById } from '../../data'
 import type { GameSave } from '../../types'
 import { BadgeIcon } from '../BadgeIcon'
 import { DragonIcon } from '../DragonIcon'
+import { assetUrl } from '../../assets'
 
 interface OpeningStoryProps {
   save: GameSave
@@ -59,7 +60,7 @@ export function OpeningStory({ save, onFinish }: OpeningStoryProps) {
         <div className="story-art" aria-hidden="true">
           {panelIndex === 0 && (
             <div className="story-home-scene">
-              <img src="/assets/planet-globes/willowvale.png" alt="" />
+              <img src={assetUrl('assets/planet-globes/willowvale.png')} alt="" />
               <span className="story-home-label"><HouseSimple weight="fill" /> Willowvale</span>
             </div>
           )}
@@ -67,7 +68,7 @@ export function OpeningStory({ save, onFinish }: OpeningStoryProps) {
             <div className="story-champion-scene">
               <span className="champion-spark champion-spark-one"><StarFour weight="fill" /></span>
               <span className="champion-spark champion-spark-two"><StarFour weight="fill" /></span>
-              <img className="champion-mark" src="/assets/characters/mark.png" alt="" />
+              <img className="champion-mark" src={assetUrl('assets/characters/mark.png')} alt="" />
               <div className="champion-nameplate">
                 <strong>MARK</strong>
                 <small>Starcrest Champion</small>

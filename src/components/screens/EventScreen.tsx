@@ -4,6 +4,7 @@ import { BadgeIcon } from '../BadgeIcon'
 import type { BattleEvent, DragonInstance } from '../../types'
 import { useEffect, useState, type ReactNode } from 'react'
 import { DragonName } from '../DragonName'
+import { assetUrl } from '../../assets'
 
 interface EventScreenProps {
   event: BattleEvent
@@ -78,7 +79,7 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, onChampion
           <h1 id="champion-arena-intro-title">The Starcrest Champion Arena</h1>
           <img
             className="champion-arena-event-art"
-            src={`${import.meta.env.BASE_URL}assets/characters/mark.png`}
+            src={assetUrl('assets/characters/mark.png')}
             alt="Champion Mark"
           />
           <p>Beyond the final gates, eight banners rise beneath Luminara's stars. Mark has mastered every dragon type—and now the entire Starcrest System waits to see if you can surpass its greatest champion.</p>
@@ -95,7 +96,7 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, onChampion
         <section className="celebration-card champion-card" role="dialog" aria-modal="true" aria-labelledby="champion-reveal-title">
           <p className="eyebrow">The four legends have answered</p>
           <h1 id="champion-reveal-title">Champion Mark awaits</h1>
-          <img className="champion-event-portrait" src="/assets/characters/mark.png" alt="Champion Mark" />
+          <img className="champion-event-portrait" src={assetUrl('assets/characters/mark.png')} alt="Champion Mark" />
           <p>The Starcrest legends recognize your journey. Luminara's summit is open—the final challenge against Champion Mark can begin.</p>
           <EventContinueButton key="championReveal" onClick={onDismiss}>Face Champion Mark</EventContinueButton>
         </section>
@@ -113,7 +114,7 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, onChampion
           <div className="champion-crowning-frame">
             <img
               className="champion-crowning-scene"
-              src="/assets/characters/champion-crowning.png"
+              src={assetUrl('assets/characters/champion-crowning.png')}
               alt="Champion Mark offering the Starcrest crown to the new champion"
             />
           </div>
@@ -274,7 +275,7 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, onChampion
           <p className="eyebrow">Dark Gang defeated</p>
           <h1 id="jake-victory-title">Jake's shadow has fallen!</h1>
           <div className="jake-victory-reveal">
-            <img src="/assets/map-locations/umbralis/jake-fortress.png" alt="" />
+            <img src={assetUrl('assets/map-locations/umbralis/jake-fortress.png')} alt="" />
             <span className="jake-victory-seal"><BadgeIcon type="dark" size={64} /></span>
           </div>
           <h2>The Dark Gang is over</h2>
@@ -292,7 +293,7 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, onChampion
           <p className="eyebrow">A hidden threat</p>
           <h1 id="jake-reveal-title">The fortress awakens</h1>
           <div className="jake-reveal-art">
-            <img src="/assets/map-locations/umbralis/jake-fortress.png" alt="" />
+            <img src={assetUrl('assets/map-locations/umbralis/jake-fortress.png')} alt="" />
           </div>
           <p>The Eclipse Badge opens the way, but your journey is not finished on Umbralis. Jake, leader of the Dark Gang, is waiting in the fortress above. Defeat him before continuing toward Luminara.</p>
           <EventContinueButton key="jakeReveal" onClick={onDismiss}>Find Jake's fortress</EventContinueButton>

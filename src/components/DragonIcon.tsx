@@ -1,4 +1,5 @@
 import type { DragonSpecies } from '../types'
+import { assetUrl } from '../assets'
 
 interface DragonIconProps {
   species: DragonSpecies
@@ -15,7 +16,7 @@ export function DragonIcon({
   battleMode = false,
   className,
 }: DragonIconProps) {
-  const src = `${import.meta.env.BASE_URL}assets/dragons/dragon-${String(species.dexNo).padStart(3, '0')}.png`
+  const src = assetUrl(`assets/dragons/dragon-${String(species.dexNo).padStart(3, '0')}.png`)
 
   return (
     <img

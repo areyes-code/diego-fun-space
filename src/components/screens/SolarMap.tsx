@@ -1,5 +1,6 @@
 import type { GameSave, View } from '../../types'
 import { getNextSolarNode, isSolarNodeUnlocked, solarNodes } from '../../game/solarMap'
+import { assetUrl } from '../../assets'
 
 interface SolarMapProps {
   save: GameSave
@@ -27,7 +28,7 @@ export function SolarMap({ save, onNavigate, onToast }: SolarMapProps) {
           const isUnlocked = isSolarNodeUnlocked(node, save)
           const isCurrent = node.routeIndex === save.currentPlanet
           const isNext = node.id === nextNode?.id
-          const globePath = `${import.meta.env.BASE_URL}assets/planet-globes/${node.id}.png`
+          const globePath = assetUrl(`assets/planet-globes/${node.id}.png`)
           return (
             <button
               key={node.id}
