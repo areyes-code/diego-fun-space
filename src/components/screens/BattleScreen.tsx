@@ -250,9 +250,10 @@ export function BattleScreen({
                   >
                     {battle.kind === 'lightEncounter' ? 'Catch' : `Catch · ${3 - battle.catchAttempts} left`}
                   </button>
+                  <button type="button" className="run-button" onClick={onRun} disabled={busy}>Run</button>
                 </div>
               )}
-              {battle.kind !== 'jakeBoss' && battle.kind !== 'champion' && (
+              {battle.kind !== 'wild' && battle.kind !== 'lightEncounter' && battle.kind !== 'legendaryEncounter' && battle.kind !== 'jakeBoss' && battle.kind !== 'champion' && (
                 <button type="button" className="run-button" onClick={onRun} disabled={busy}>
                   {battle.kind === 'gang' ? 'Run · 10 Coins' : 'Run'}
                 </button>
