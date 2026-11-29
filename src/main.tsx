@@ -15,6 +15,8 @@ createRoot(document.getElementById('app')!).render(
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(assetUrl('sw.js')).catch(() => undefined)
+    navigator.serviceWorker.register(assetUrl('sw.js')).catch((error) => {
+      console.warn('Unable to register the Starcrest Dragons service worker.', error)
+    })
   })
 }
