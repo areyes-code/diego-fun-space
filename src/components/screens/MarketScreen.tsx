@@ -1,7 +1,7 @@
 import type { GameSave } from '../../types'
 import { captureOrbs, normalizeCoins, type CaptureOrbId } from '../../game/economy'
 import { CoinVertical, CompassRose } from '@phosphor-icons/react'
-import { assetUrl } from '../../assets'
+import { assetVariantUrl } from '../../assets'
 
 interface MarketScreenProps {
   save: GameSave
@@ -25,6 +25,7 @@ const marketArtwork: Partial<Record<number, string>> = {
 export function MarketScreen({ save, planet, planetName, onBuy, onClose }: MarketScreenProps) {
   const coins = normalizeCoins(save.coins)
   const artwork = marketArtwork[planet] ?? marketArtwork[1]
+  const artworkPath = `assets/map-locations/${artwork}/market.png`
 
   return (
     <section
@@ -33,7 +34,7 @@ export function MarketScreen({ save, planet, planetName, onBuy, onClose }: Marke
       aria-modal="true"
       aria-labelledby="market-title"
       style={{
-        backgroundImage: `linear-gradient(135deg, rgba(20, 31, 35, 0.9), rgba(15, 22, 29, 0.68)), url("${assetUrl(`assets/map-locations/${artwork}/market.png`)}")`,
+        backgroundImage: `linear-gradient(135deg, rgba(20, 31, 35, 0.9), rgba(15, 22, 29, 0.68)), image-set(url("${assetVariantUrl(artworkPath, 1024, 'avif')}") type("image/avif"), url("${assetVariantUrl(artworkPath, 1024)}") type("image/webp"))`,
       }}
     >
       <button className="market-close icon-button" type="button" onClick={onClose} aria-label="Leave market">×</button>

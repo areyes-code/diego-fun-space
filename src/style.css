@@ -9,7 +9,7 @@
 .battle-wild-voltspire {
   background:
     linear-gradient(180deg, rgba(255, 246, 120, 0.04), rgba(38, 50, 58, 0.1)),
-    url('/assets/battlegrounds/wild-voltspire.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-voltspire-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .landscape-content[hidden] {
@@ -19,75 +19,75 @@
 .battle-gym-voltspire {
   background:
     linear-gradient(180deg, rgba(255, 246, 120, 0.04), rgba(38, 50, 58, 0.1)),
-    url('/assets/battlegrounds/gym-voltspire.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-voltspire-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-wild-cloudrest {
   background:
     linear-gradient(180deg, rgba(223, 237, 255, 0.16), rgba(75, 93, 125, 0.1)),
-    url('/assets/battlegrounds/wild-cloudrest.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-cloudrest-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-cloudrest {
   background:
     linear-gradient(180deg, rgba(223, 237, 255, 0.16), rgba(75, 93, 125, 0.1)),
-    url('/assets/battlegrounds/gym-cloudrest.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-cloudrest-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-wild-tidehaven {
   background:
     linear-gradient(180deg, rgba(105, 218, 236, 0.12), rgba(38, 75, 92, 0.14)),
-    url('/assets/battlegrounds/wild-tidehaven.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-tidehaven-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-tidehaven {
   background:
     linear-gradient(180deg, rgba(105, 218, 236, 0.12), rgba(38, 75, 92, 0.14)),
-    url('/assets/battlegrounds/gym-tidehaven.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-tidehaven-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-wild-frostveil {
   background:
     linear-gradient(180deg, rgba(198, 244, 255, 0.16), rgba(46, 78, 103, 0.12)),
-    url('/assets/battlegrounds/wild-frostveil.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-frostveil-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-frostveil {
   background:
     linear-gradient(180deg, rgba(198, 244, 255, 0.16), rgba(46, 78, 103, 0.12)),
-    url('/assets/battlegrounds/gym-frostveil.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-frostveil-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-wild-umbralis,
 .battle-gym-umbralis {
   background:
     linear-gradient(180deg, rgba(103, 75, 150, 0.14), rgba(28, 22, 44, 0.2)),
-    url('/assets/battlegrounds/wild-umbralis.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-umbralis-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-wild-luminara,
 .battle-gym-luminara {
   background:
     linear-gradient(180deg, rgba(255, 245, 166, 0.12), rgba(133, 113, 54, 0.12)),
-    url('/assets/battlegrounds/wild-luminara.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-luminara-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-champion-luminara {
   background:
     linear-gradient(180deg, rgba(255, 224, 116, 0.2), rgba(45, 39, 62, 0.3)),
-    url('/assets/battlegrounds/champion-luminara.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/champion-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/champion-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/champion-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/champion-luminara-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-luminara {
   background:
     linear-gradient(180deg, rgba(255, 245, 166, 0.12), rgba(133, 113, 54, 0.12)),
-    url('/assets/battlegrounds/gym-luminara.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-luminara-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-umbralis {
   background:
     linear-gradient(180deg, rgba(103, 75, 150, 0.14), rgba(28, 22, 44, 0.2)),
-    url('/assets/battlegrounds/gym-umbralis.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-umbralis-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .landscape-gate {
@@ -100,11 +100,11 @@
     max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   background:
     linear-gradient(rgba(31, 48, 48, 0.62), rgba(31, 48, 48, 0.82)),
-    url('/assets/maps/willowvale.png') center / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .world-view.voltspire.layered-planet {
-  --planet-map-image: url('/assets/maps/voltspire-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/voltspire-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/voltspire-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/voltspire-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/voltspire-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(84, 69, 21, 0.22), rgba(44, 43, 29, 0.34)),
     var(--planet-map-image) center / cover no-repeat;
@@ -181,7 +181,7 @@
   padding: 24px;
   background:
     linear-gradient(180deg, rgba(168, 218, 216, 0.18), rgba(250, 240, 193, 0.08)),
-    url('/assets/maps/willowvale.png') center 58% / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center 58% / cover no-repeat;
 }
 
 .title-card {
@@ -358,7 +358,7 @@
   padding: 28px;
   background:
     linear-gradient(180deg, rgba(18, 31, 31, 0.18), rgba(18, 31, 31, 0.58)),
-    url('/assets/maps/willowvale.png') center / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .opening-story-card {
@@ -1058,7 +1058,7 @@
 .town-view {
   background:
     linear-gradient(180deg, rgba(188, 225, 222, 0.08), rgba(246, 224, 155, 0.12)),
-    url('/assets/maps/willowvale.png') center 58% / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center 58% / cover no-repeat;
 }
 
 .town-view::before {
@@ -1248,11 +1248,11 @@
 .emberfall {
   background:
     linear-gradient(180deg, rgba(255, 207, 132, 0.08), rgba(115, 61, 48, 0.14)),
-    url('/assets/maps/emberfall.png') center 58% / cover no-repeat;
+    image-set(url('/assets/maps/emberfall-1280.avif') type('image/avif') 1x, url('/assets/maps/emberfall-1280.webp') type('image/webp') 1x, url('/assets/maps/emberfall-1536.avif') type('image/avif') 2x, url('/assets/maps/emberfall-1536.webp') type('image/webp') 2x) center 58% / cover no-repeat;
 }
 
 .layered-planet {
-  --planet-map-image: url('/assets/maps/emberfall-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/emberfall-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/emberfall-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/emberfall-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/emberfall-layered-1536.webp') type('image/webp') 2x);
   container-type: size;
   isolation: isolate;
   background: #5d2d1f;
@@ -1591,42 +1591,42 @@
 }
 
 .mossgrove {
-  --planet-map-image: url('/assets/maps/mossgrove-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/mossgrove-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/mossgrove-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/mossgrove-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/mossgrove-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(22, 65, 45, 0.22), rgba(30, 58, 42, 0.34)),
     var(--planet-map-image) center / cover no-repeat;
 }
 
 .world-view.cloudrest.layered-planet {
-  --planet-map-image: url('/assets/maps/cloudrest-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/cloudrest-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/cloudrest-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/cloudrest-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/cloudrest-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(100, 124, 154, 0.14), rgba(69, 92, 128, 0.28)),
     var(--planet-map-image) center / cover no-repeat;
 }
 
 .world-view.tidehaven.layered-planet {
-  --planet-map-image: url('/assets/maps/tidehaven-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/tidehaven-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/tidehaven-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/tidehaven-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/tidehaven-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(28, 107, 139, 0.14), rgba(27, 71, 91, 0.3)),
     var(--planet-map-image) center / cover no-repeat;
 }
 
 .world-view.frostveil.layered-planet {
-  --planet-map-image: url('/assets/maps/frostveil-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/frostveil-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/frostveil-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/frostveil-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/frostveil-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(80, 127, 160, 0.16), rgba(42, 73, 105, 0.3)),
     var(--planet-map-image) center / cover no-repeat;
 }
 
 .world-view.umbralis.layered-planet {
-  --planet-map-image: url('/assets/maps/umbralis-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/umbralis-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/umbralis-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/umbralis-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/umbralis-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(58, 42, 82, 0.18), rgba(25, 18, 39, 0.35)),
     var(--planet-map-image) center / cover no-repeat;
 }
 
 .world-view.luminara.layered-planet {
-  --planet-map-image: url('/assets/maps/luminara-layered.png');
+  --planet-map-image: image-set(url('/assets/maps/luminara-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/luminara-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/luminara-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/luminara-layered-1536.webp') type('image/webp') 2x);
   background:
     linear-gradient(180deg, rgba(153, 132, 72, 0.12), rgba(107, 89, 48, 0.22)),
     var(--planet-map-image) center / cover no-repeat;
@@ -1693,32 +1693,32 @@
   grid-template-rows: 64px 1fr 210px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(38, 50, 58, 0.12)),
-    url('/assets/battlegrounds/wild-emberfall.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-emberfall-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
   overflow: hidden;
 }
 
 .battle-wild-mossgrove {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(38, 50, 58, 0.10)),
-    url('/assets/battlegrounds/wild-mossgrove.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-mossgrove-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-emberfall {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(38, 50, 58, 0.10)),
-    url('/assets/battlegrounds/gym-emberfall.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-emberfall-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gym-mossgrove {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(38, 50, 58, 0.10)),
-    url('/assets/battlegrounds/gym-mossgrove.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-mossgrove-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-gang-dark {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(38, 50, 58, 0.18)),
-    url('/assets/battlegrounds/gang-dark.png') center 48% / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gang-dark-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gang-dark-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gang-dark-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gang-dark-1536.webp') type('image/webp') 2x) center 48% / cover no-repeat;
 }
 
 .battle-screen.shake {
@@ -1830,7 +1830,7 @@
   inset: -18px;
   background:
     linear-gradient(180deg, rgba(38, 50, 58, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/wild-emberfall.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-emberfall-1536.webp') type('image/webp') 2x) center / cover no-repeat;
   opacity: 0.65;
   filter: saturate(0.85) blur(2px);
   transform: scale(1.04);
@@ -1840,74 +1840,74 @@
 .battle-wild-mossgrove .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(38, 50, 58, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/wild-mossgrove.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-mossgrove-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-voltspire .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(72, 64, 26, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/wild-voltspire.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-voltspire-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-cloudrest .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(86, 112, 150, 0.2), rgba(38, 50, 58, 0.32)),
-    url('/assets/battlegrounds/wild-cloudrest.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-cloudrest-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-emberfall .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(38, 50, 58, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/gym-emberfall.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-emberfall-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-mossgrove .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(38, 50, 58, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/gym-mossgrove.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-mossgrove-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-voltspire .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(72, 64, 26, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/gym-voltspire.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-voltspire-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-cloudrest .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(86, 112, 150, 0.2), rgba(38, 50, 58, 0.32)),
-    url('/assets/battlegrounds/gym-cloudrest.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-cloudrest-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-tidehaven .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(31, 125, 155, 0.2), rgba(38, 50, 58, 0.35)),
-    url('/assets/battlegrounds/wild-tidehaven.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-tidehaven-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-tidehaven .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(31, 125, 155, 0.2), rgba(38, 50, 58, 0.35)),
-    url('/assets/battlegrounds/gym-tidehaven.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-tidehaven-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-frostveil .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(70, 135, 173, 0.2), rgba(38, 50, 58, 0.35)),
-    url('/assets/battlegrounds/wild-frostveil.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-frostveil-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-frostveil .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(70, 135, 173, 0.2), rgba(38, 50, 58, 0.35)),
-    url('/assets/battlegrounds/gym-frostveil.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-frostveil-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-umbralis .fixed-battle-arena::before,
 .battle-gym-umbralis .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(65, 42, 96, 0.22), rgba(24, 20, 38, 0.4)),
-    url('/assets/battlegrounds/wild-umbralis.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-umbralis-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-wild-luminara .fixed-battle-arena::before,
@@ -1915,32 +1915,32 @@
 .battle-champion-luminara .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(153, 132, 72, 0.18), rgba(62, 59, 43, 0.24)),
-    url('/assets/battlegrounds/wild-luminara.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/wild-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-luminara-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-luminara .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(153, 132, 72, 0.18), rgba(62, 59, 43, 0.24)),
-    url('/assets/battlegrounds/gym-luminara.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-luminara-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-champion-luminara .fixed-battle-arena::before {
   background:
     radial-gradient(circle at 50% 38%, rgba(255, 241, 161, 0.2), transparent 34%),
     linear-gradient(180deg, rgba(206, 174, 76, 0.22), rgba(36, 31, 47, 0.36)),
-    url('/assets/battlegrounds/champion-luminara.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/champion-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/champion-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/champion-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/champion-luminara-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gym-umbralis .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(65, 42, 96, 0.22), rgba(24, 20, 38, 0.4)),
-    url('/assets/battlegrounds/gym-umbralis.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gym-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-umbralis-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .battle-gang-dark .fixed-battle-arena::before {
   background:
     linear-gradient(180deg, rgba(38, 50, 58, 0.22), rgba(38, 50, 58, 0.38)),
-    url('/assets/battlegrounds/gang-dark.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gang-dark-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gang-dark-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gang-dark-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gang-dark-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .fixed-battle-arena .battle-stage {
@@ -1966,67 +1966,67 @@
 }
 
 .fixed-wild-emberfall {
-  background-image: url('/assets/battlegrounds/wild-emberfall.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-emberfall-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-mossgrove {
-  background-image: url('/assets/battlegrounds/wild-mossgrove.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-mossgrove-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-emberfall {
-  background-image: url('/assets/battlegrounds/gym-emberfall.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-emberfall-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-emberfall-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-emberfall-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-emberfall-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-mossgrove {
-  background-image: url('/assets/battlegrounds/gym-mossgrove.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-mossgrove-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-mossgrove-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-mossgrove-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-mossgrove-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-voltspire {
-  background-image: url('/assets/battlegrounds/wild-voltspire.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-voltspire-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-voltspire {
-  background-image: url('/assets/battlegrounds/gym-voltspire.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-voltspire-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-voltspire-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-voltspire-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-voltspire-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-cloudrest {
-  background-image: url('/assets/battlegrounds/wild-cloudrest.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-cloudrest-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-cloudrest {
-  background-image: url('/assets/battlegrounds/gym-cloudrest.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-cloudrest-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-cloudrest-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-cloudrest-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-cloudrest-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-tidehaven {
-  background-image: url('/assets/battlegrounds/wild-tidehaven.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-tidehaven-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-tidehaven {
-  background-image: url('/assets/battlegrounds/gym-tidehaven.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-tidehaven-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-tidehaven-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-tidehaven-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-tidehaven-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-frostveil {
-  background-image: url('/assets/battlegrounds/wild-frostveil.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-frostveil-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-frostveil {
-  background-image: url('/assets/battlegrounds/gym-frostveil.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-frostveil-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-frostveil-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-frostveil-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-frostveil-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-wild-umbralis {
-  background-image: url('/assets/battlegrounds/wild-umbralis.png');
+  background-image: image-set(url('/assets/battlegrounds/wild-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-umbralis-1536.webp') type('image/webp') 2x);
 }
 
 .fixed-gym-umbralis {
-  background-image: url('/assets/battlegrounds/gym-umbralis.png');
+  background-image: image-set(url('/assets/battlegrounds/gym-umbralis-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-umbralis-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-umbralis-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-umbralis-1536.webp') type('image/webp') 2x);
 }
 
-.fixed-wild-luminara { background-image: url('/assets/battlegrounds/wild-luminara.png'); }
-.fixed-gym-luminara { background-image: url('/assets/battlegrounds/gym-luminara.png'); }
-.fixed-champion-luminara { background-image: url('/assets/battlegrounds/champion-luminara.png'); }
+.fixed-wild-luminara { background-image: image-set(url('/assets/battlegrounds/wild-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/wild-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/wild-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/wild-luminara-1536.webp') type('image/webp') 2x); }
+.fixed-gym-luminara { background-image: image-set(url('/assets/battlegrounds/gym-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gym-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gym-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gym-luminara-1536.webp') type('image/webp') 2x); }
+.fixed-champion-luminara { background-image: image-set(url('/assets/battlegrounds/champion-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/champion-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/champion-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/champion-luminara-1536.webp') type('image/webp') 2x); }
 
 .fixed-gang-dark {
-  background-image: url('/assets/battlegrounds/gang-dark.png');
+  background-image: image-set(url('/assets/battlegrounds/gang-dark-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gang-dark-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gang-dark-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gang-dark-1536.webp') type('image/webp') 2x);
 }
 
 
@@ -2967,7 +2967,7 @@
   overflow-y: auto;
   background:
     linear-gradient(rgba(31, 48, 48, 0.58), rgba(31, 48, 48, 0.72)),
-    url('/assets/maps/willowvale.png') center 62% / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center 62% / cover no-repeat;
   padding: 18px clamp(14px, 3vw, 34px);
   scrollbar-gutter: stable;
 }
@@ -3353,7 +3353,7 @@
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(8, 20, 38, 0.18), rgba(8, 20, 38, 0.34)),
-    url('/assets/maps/solar-system-space.png') center / cover no-repeat;
+    image-set(url('/assets/maps/solar-system-space-1280.avif') type('image/avif') 1x, url('/assets/maps/solar-system-space-1280.webp') type('image/webp') 1x, url('/assets/maps/solar-system-space-1536.avif') type('image/avif') 2x, url('/assets/maps/solar-system-space-1536.webp') type('image/webp') 2x) center / cover no-repeat;
   padding: 24px clamp(16px, 4vw, 48px);
 }
 
@@ -3571,7 +3571,7 @@
   overflow: hidden;
   background:
     linear-gradient(rgba(31, 48, 48, 0.58), rgba(31, 48, 48, 0.72)),
-    url('/assets/maps/willowvale.png') center 62% / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center 62% / cover no-repeat;
   padding: 18px clamp(14px, 3vw, 34px);
 }
 
@@ -4017,7 +4017,7 @@
   background:
     radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.95) 0 14%, transparent 14.5%),
     linear-gradient(145deg, rgba(169, 222, 218, 0.58), rgba(247, 210, 141, 0.42)),
-    url('/assets/maps/willowvale.png') center / cover no-repeat;
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .badge-celebration {
@@ -4044,14 +4044,14 @@
   background:
     radial-gradient(circle at 50% 35%, rgba(173, 118, 217, 0.2), transparent 32%),
     linear-gradient(135deg, rgba(18, 13, 31, 0.88), rgba(49, 24, 62, 0.94)),
-    url('/assets/battlegrounds/gang-dark.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gang-dark-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gang-dark-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gang-dark-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gang-dark-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .celebration-screen.jake-reveal-celebration {
   background:
     radial-gradient(circle at 50% 42%, rgba(101, 73, 121, 0.24), transparent 34%),
     linear-gradient(135deg, rgba(19, 18, 26, 0.9), rgba(39, 29, 47, 0.94)),
-    url('/assets/battlegrounds/gang-dark.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/gang-dark-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/gang-dark-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/gang-dark-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/gang-dark-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .celebration-screen.jake-reveal-celebration::before {
@@ -4107,7 +4107,7 @@
 .champion-arena-intro-screen {
   background:
     linear-gradient(145deg, rgba(24, 40, 48, 0.72), rgba(47, 43, 38, 0.88)),
-    url('/assets/battlegrounds/champion-luminara.png') center / cover no-repeat;
+    image-set(url('/assets/battlegrounds/champion-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/champion-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/champion-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/champion-luminara-1536.webp') type('image/webp') 2x) center / cover no-repeat;
 }
 
 .champion-arena-intro-card {
@@ -4303,39 +4303,39 @@
 }
 
 .event-planet-1 {
-  --event-map-image: url('/assets/maps/emberfall.png');
+  --event-map-image: image-set(url('/assets/maps/emberfall-1280.avif') type('image/avif') 1x, url('/assets/maps/emberfall-1280.webp') type('image/webp') 1x, url('/assets/maps/emberfall-1536.avif') type('image/avif') 2x, url('/assets/maps/emberfall-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-0 {
-  --event-map-image: url('/assets/maps/willowvale.png');
+  --event-map-image: image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-2 {
-  --event-map-image: url('/assets/maps/mossgrove.png');
+  --event-map-image: image-set(url('/assets/maps/mossgrove-1280.avif') type('image/avif') 1x, url('/assets/maps/mossgrove-1280.webp') type('image/webp') 1x, url('/assets/maps/mossgrove-1536.avif') type('image/avif') 2x, url('/assets/maps/mossgrove-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-3 {
-  --event-map-image: url('/assets/maps/voltspire-layered.png');
+  --event-map-image: image-set(url('/assets/maps/voltspire-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/voltspire-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/voltspire-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/voltspire-layered-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-4 {
-  --event-map-image: url('/assets/maps/cloudrest-layered.png');
+  --event-map-image: image-set(url('/assets/maps/cloudrest-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/cloudrest-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/cloudrest-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/cloudrest-layered-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-5 {
-  --event-map-image: url('/assets/maps/tidehaven-layered.png');
+  --event-map-image: image-set(url('/assets/maps/tidehaven-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/tidehaven-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/tidehaven-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/tidehaven-layered-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-6 {
-  --event-map-image: url('/assets/maps/frostveil-layered.png');
+  --event-map-image: image-set(url('/assets/maps/frostveil-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/frostveil-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/frostveil-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/frostveil-layered-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-7 {
-  --event-map-image: url('/assets/maps/umbralis-layered.png');
+  --event-map-image: image-set(url('/assets/maps/umbralis-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/umbralis-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/umbralis-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/umbralis-layered-1536.webp') type('image/webp') 2x);
 }
 
 .event-planet-8 {
-  --event-map-image: url('/assets/maps/luminara-layered.png');
+  --event-map-image: image-set(url('/assets/maps/luminara-layered-1280.avif') type('image/avif') 1x, url('/assets/maps/luminara-layered-1280.webp') type('image/webp') 1x, url('/assets/maps/luminara-layered-1536.avif') type('image/avif') 2x, url('/assets/maps/luminara-layered-1536.webp') type('image/webp') 2x);
 }
 
 .celebration-rays {

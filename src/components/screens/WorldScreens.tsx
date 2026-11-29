@@ -2,7 +2,7 @@ import type { GameSave, View } from '../../types'
 import { MapLocationCard } from '../MapLocationCard'
 import { QuestCard } from '../QuestCard'
 import { canChallengeChampion } from '../../game/quests'
-import { assetUrl } from '../../assets'
+import { assetVariantUrl } from '../../assets'
 
 interface TownScreenProps {
   save: GameSave
@@ -375,7 +375,10 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
         {save.championDefeated && (
           <div className="player-champion-monument">
             <img
-              src={assetUrl('assets/characters/champion-player.png')}
+              src={assetVariantUrl('assets/characters/champion-player.png', 1280)}
+              srcSet={`${assetVariantUrl('assets/characters/champion-player.png', 1280)} 1x, ${assetVariantUrl('assets/characters/champion-player.png', 1536)} 2x`}
+              loading="lazy"
+              decoding="async"
               alt={`${save.playerName}, the new Champion of Starcrest`}
             />
             <div className="player-champion-caption">

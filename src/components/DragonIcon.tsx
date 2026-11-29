@@ -1,5 +1,5 @@
 import type { DragonSpecies } from '../types'
-import { assetUrl } from '../assets'
+import { assetSrcSet, assetVariantUrl } from '../assets'
 
 interface DragonIconProps {
   species: DragonSpecies
@@ -16,7 +16,7 @@ export function DragonIcon({
   battleMode = false,
   className,
 }: DragonIconProps) {
-  const src = assetUrl(`assets/dragons/dragon-${String(species.dexNo).padStart(3, '0')}.png`)
+  const path = `assets/dragons/dragon-${String(species.dexNo).padStart(3, '0')}.png`
 
   return (
     <img
@@ -26,9 +26,13 @@ export function DragonIcon({
         battleMode ? 'dragon-cutout' : '',
         silhouette ? 'dragon-silhouette' : '',
       ].filter(Boolean).join(' ')}
-      src={src}
+      src={assetVariantUrl(path, 512)}
+      srcSet={assetSrcSet(path, [256, 512])}
+      sizes={`${size}px`}
       width={size}
       height={size}
+      loading={battleMode ? 'eager' : 'lazy'}
+      decoding="async"
       alt={silhouette ? 'Unknown dragon silhouette' : species.name}
     />
   )

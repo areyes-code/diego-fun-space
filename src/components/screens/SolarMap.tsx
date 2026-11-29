@@ -1,6 +1,6 @@
 import type { GameSave, View } from '../../types'
 import { getNextSolarNode, isSolarNodeUnlocked, solarNodes } from '../../game/solarMap'
-import { assetUrl } from '../../assets'
+import { assetSrcSet, assetVariantUrl } from '../../assets'
 
 interface SolarMapProps {
   save: GameSave
@@ -28,7 +28,7 @@ export function SolarMap({ save, onNavigate, onToast }: SolarMapProps) {
           const isUnlocked = isSolarNodeUnlocked(node, save)
           const isCurrent = node.routeIndex === save.currentPlanet
           const isNext = node.id === nextNode?.id
-          const globePath = assetUrl(`assets/planet-globes/${node.id}.png`)
+          const globePath = `assets/planet-globes/${node.id}.png`
           return (
             <button
               key={node.id}
@@ -53,7 +53,11 @@ export function SolarMap({ save, onNavigate, onToast }: SolarMapProps) {
             >
               <img
                 className="solar-globe"
-                src={globePath}
+                src={assetVariantUrl(globePath, 512)}
+                srcSet={assetSrcSet(globePath, [512, 1024])}
+                sizes="(max-width: 900px) 80px, 140px"
+                loading="lazy"
+                decoding="async"
                 alt={isUnlocked ? node.name : 'Unknown planet silhouette'}
               />
               <span className="solar-planet-label">
