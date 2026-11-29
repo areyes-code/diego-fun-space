@@ -2,6 +2,8 @@
 
 ## Image output
 
+Follow [the responsive asset recipe](./responsive-asset-recipe.md) after artistic approval. Keep the `1536x1024` master in the art archive and deploy `-1280.webp`, `-1280.avif`, `-1536.webp`, and `-1536.avif`; do not commit the master under `public/assets`.
+
 - Canvas: `1536x1024` PNG or JPEG.
 - Style: match the approved polished 2D fantasy-dragon art style.
 - One battle background per battle category:

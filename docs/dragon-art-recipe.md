@@ -2,14 +2,15 @@
 
 ## Output
 
+Follow [the responsive asset recipe](./responsive-asset-recipe.md) after artistic approval.
+
 - Generate one image per species and evolution stage.
-- Output: `1024x1024` PNG.
+- Master output: `1024x1024` RGBA PNG, retained in the art archive.
 - Format: RGBA with transparency.
-- Filename: `public/assets/dragons/dragon-<three-digit-dex-number>.png`
-- Examples:
-  - `public/assets/dragons/dragon-001.png`
-  - `public/assets/dragons/dragon-002.png`
-  - `public/assets/dragons/dragon-284.png`
+- Logical name: `dragon-<three-digit-dex-number>`.
+- Deployed files:
+  - `public/assets/dragons/dragon-<dex>-256.webp`
+  - `public/assets/dragons/dragon-<dex>-512.webp`
 
 ## Generation requirements
 
@@ -76,19 +77,19 @@ Reference calls for evolved dragons must distinguish the two roles in the prompt
 
 ## Integration
 
-`src/App.tsx` loads battle and Dex images from:
+The logical runtime path is:
 
 ```text
 /assets/dragons/dragon-<three-digit-dex-number>.png
 ```
 
-No species-specific rendering exception is needed for a completed dragon. The existing `DragonIcon` component automatically loads the matching direct PNG in Dex details, battles, captures, evolutions, and starter selections.
+No species-specific rendering exception is needed. `DragonIcon` derives the matching `-256.webp` and `-512.webp` variants for Dex details, battles, captures, evolutions, and starter selections.
 
 ## Approval checklist
 
-- File is exactly `1024x1024`.
-- File is RGBA PNG.
-- Original generated alpha/transparency is preserved.
+- Approved master is exactly `1024x1024` RGBA PNG.
+- Both deployed WebP variants exist and preserve transparency.
+- `npm run audit:assets` passes.
 - The dragon is a full body.
 - The dragon is centered and readable at Dex, battle, and capture sizes.
 - The species and type are correct.

@@ -1,5 +1,7 @@
 # Planet Map Art Recipe
 
+Follow [the responsive asset recipe](./responsive-asset-recipe.md) for terrain bases and transparent location overlays after artistic approval.
+
 ## Goal
 
 Every planet uses the same interaction layout while retaining its own elemental theme. A planet map is assembled from one terrain-only base image and location assets layered over six permanent map areas. Five areas contain the core destinations; the sixth is reserved at the center for planet-specific story or event content. Location positions never depend on what happens to be in a planet's background.

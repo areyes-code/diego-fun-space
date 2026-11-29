@@ -135,7 +135,7 @@ public/
 - `src/styles/`: shared reset and design-token styles; screen/component rules stay in `src/style.css`.
 - `src/data.ts`: species, moves, type chart, and game content.
 - `src/types.ts`: shared TypeScript types.
-- `public/assets/dragons/`: individual Dragon Dex and battle PNGs.
-- `public/assets/battlegrounds/`: fixed 1536×1024 battle scenes.
+- `public/assets/dragons/`: 256px/512px responsive WebP Dragon Dex and battle variants.
+- `public/assets/battlegrounds/`: 1280px/1536px WebP/AVIF fixed battle scenes.
 - `public/assets/maps/`: town, planet, and star-map artwork, including terrain-only layered-map bases.
 - `public/assets/map-locations/`: transparent destinations positioned over layered planet maps.

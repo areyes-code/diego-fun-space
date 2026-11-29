@@ -1,5 +1,7 @@
 # Planet Globe Art Recipe
 
+Follow [the responsive asset recipe](./responsive-asset-recipe.md) after approval. Keep the `1024x1024` transparent master in the art archive and deploy `-512` and `-1024` WebP/AVIF variants.
+
 ## Goal
 
 Every route destination uses one illustrated globe that feels detailed enough to be a real place, but remains clean, soft, and readable at map size. The family must match the approved Willowvale globe rather than alternate between noisy miniature dioramas and overly simplified color blobs.
