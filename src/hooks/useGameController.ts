@@ -117,11 +117,6 @@ export function useGameController() {
                   ? advanceStoryStep(navigated, 3)
                   : navigated
       })
-      const lightPlanet = getLightEncounterPlanet(currentPlanet)
-      if (lightPlanet && save && !save.lightEncountersCaught?.includes(lightPlanet) && doesLightEncounterAppear()) {
-        beginLightEncounter(lightPlanet)
-        return
-      }
     }
     setViewState(nextView)
   }
@@ -429,6 +424,11 @@ export function useGameController() {
       beginLegendaryEncounter(planet, legendaryEncounter.speciesId, legendaryEncounter.level)
       return
     }
+    const lightPlanet = getLightEncounterPlanet(planet)
+    if (lightPlanet && !save.lightEncountersCaught?.includes(lightPlanet) && doesLightEncounterAppear()) {
+      beginLightEncounter(lightPlanet)
+      return
+    }
     if (planet !== 8 && isDarkGangAmbush()) {
       beginTrainerBattle('gang', planet)
       return
@@ -727,7 +727,7 @@ export function useGameController() {
 
       setSave((current) => current ? { ...current, party } : current)
       setBattleBusy(false)
-    }, 1500)
+    }, 1000)
   }
 
   const useMove = (move: Move) => {

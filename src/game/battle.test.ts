@@ -39,7 +39,7 @@ describe('battle rules', () => {
     ])
   })
 
-  it('gives each uncaught Light encounter a 20% appearance chance', () => {
+  it('gives each uncaught Light encounter a 20% wild-search chance', () => {
     expect(doesLightEncounterAppear(() => 0.199)).toBe(true)
     expect(doesLightEncounterAppear(() => 0.2)).toBe(false)
   })
