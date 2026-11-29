@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createDragon, dragonSpecies } from '../data'
+import { createDragon } from '../data'
 import { applyAttackExperience, doesLightEncounterAppear, doesWildDragonRunAway, evolveInstance, gainExperience, getCaptureChance, getChampionCounterIndex, getLegendaryEncounter, getLightEncounter, getLightEncounterPlanet, getOpponentTeam, getWildEncounter, getWildEncounterLevel, isDarkGangAmbush, resolveAttack, resolveCaptureAttempt } from './battle'
 import { speciesById } from '../data'
 
@@ -182,6 +182,13 @@ describe('battle rules', () => {
     expect(getOpponentTeam('gang', 2, 8).map((dragon) => dragon.level)).toEqual([34, 36, 38, 38])
   })
 
+  it('scales gym leader rematches without exceeding Jake team ceilings', () => {
+    expect(getOpponentTeam('fireGym', 2, 1).map((dragon) => dragon.level)).toEqual([12, 14, 14, 16])
+    expect(getOpponentTeam('fireGym', 2, 8).map((dragon) => dragon.level)).toEqual([33, 35, 35, 37])
+    expect(getOpponentTeam('lightGym', 2, 8).map((dragon) => dragon.level)).toEqual([37, 39, 39, 41])
+    expect(getOpponentTeam('darkGym', 2, 8).map((dragon) => dragon.level)).toEqual([34, 38, 38, 40])
+  })
+
   it('uses two stage 1/2 trainer battles before an all-stage-3 leader battle', () => {
     for (const [kind, type] of [['fireGym', 'fire'], ['grassGym', 'grass'], ['electricGym', 'electric'], ['cloudGym', 'cloud'], ['waterGym', 'water'], ['iceGym', 'ice'], ['darkGym', 'dark'], ['lightGym', 'light']] as const) {
       expect(getOpponentTeam(kind, 0).every((dragon) => speciesById[dragon.speciesId].stage < 3 && speciesById[dragon.speciesId].type === type)).toBe(true)
@@ -205,40 +212,32 @@ describe('battle rules', () => {
     expect(dragon.xp).toBe(6)
   })
 
-  it('keeps low-level Emberfall wild dragons within stage-appropriate levels', () => {
-    expect(getWildEncounterLevel(1, () => 0)).toBe(5)
-    expect(getWildEncounterLevel(1, () => 0.99)).toBe(7)
-    expect(getWildEncounterLevel(2, () => 0)).toBe(9)
-    expect(getWildEncounterLevel(2, () => 0.99)).toBe(8)
+  it('scales wild levels with the highest unlocked planet', () => {
+    expect(getWildEncounterLevel(1, 1, () => 0)).toBe(5)
+    expect(getWildEncounterLevel(1, 1, () => 0.99)).toBe(10)
+    expect(getWildEncounterLevel(3, 8, () => 0)).toBe(36)
+    expect(getWildEncounterLevel(3, 8, () => 0.99)).toBe(40)
   })
 
-  it('limits wild pools on every planet to Stage 1 and Stage 2', () => {
-    const rolls = [0.99, 0.5, 0.99]
-    const encounter = getWildEncounter(() => rolls.shift() ?? 0)
-    expect(speciesById[encounter.speciesId].stage).toBe(2)
-    expect(encounter.level).toBe(8)
+  it('introduces stronger stages as the campaign progresses', () => {
+    const early = getWildEncounter(1, 1, () => 0)
+    const late = getWildEncounter(1, 8, () => 0)
+    expect(speciesById[early.speciesId].stage).toBe(1)
+    expect(speciesById[late.speciesId].stage).toBe(3)
+    expect(late.level).toBe(36)
   })
 
-  it('excludes Light dragons from both wild stages while keeping all other eligible species', () => {
-    for (const stage of [1, 2] as const) {
-      const encountered = new Set<string>()
-      for (let index = 0; index < dragonSpecies.length; index += 1) {
-        const rolls = [stage === 1 ? 0 : 0.99, index / dragonSpecies.length, 0]
-        const encounter = getWildEncounter(() => rolls.shift() ?? 0)
+  it('uses habitat pools without including Light or legendary dragons', () => {
+    for (const locationPlanet of [1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      for (let sample = 0; sample < 100; sample += 1) {
+        const encounter = getWildEncounter(locationPlanet, 8)
         const species = speciesById[encounter.speciesId]
         expect(species.type).not.toBe('light')
-        expect(species.stage).toBe(stage)
-        encountered.add(species.id)
+        expect(species.stage).toBe(3)
+        expect(['vihaarion', 'hudsorion', 'phurion', 'diegorion']).not.toContain(species.id)
+        expect(encounter.level).toBeGreaterThanOrEqual(36)
+        expect(encounter.level).toBeLessThanOrEqual(40)
       }
-      expect(encountered).toEqual(new Set(
-        dragonSpecies
-          .filter((species) =>
-            species.stage === stage
-            && species.type !== 'light'
-            && !['vihaarion', 'hudsorion', 'phurion', 'diegorion'].includes(species.id),
-          )
-          .map((species) => species.id),
-      ))
     }
   })
 

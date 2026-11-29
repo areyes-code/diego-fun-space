@@ -69,7 +69,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
             artSrc="/assets/map-locations/emberfall/gym.png"
             artAlt="Emberfall Fire Gym"
             eyebrow={save.badges.includes('Ember') ? 'Badge earned' : `Fire Gym · ${save.gymProgress.fire + 1} / 3`}
-            title={save.gymProgress.fire === 2 ? 'Challenge Sol' : `Battle Trainer ${save.gymProgress.fire + 1}`}
+            title={save.badges.includes('Ember') ? 'Rematch Sol' : save.gymProgress.fire === 2 ? 'Challenge Sol' : `Battle Trainer ${save.gymProgress.fire + 1}`}
             onClick={() => onTrainerBattle('fireGym')}
           />
           <MapLocationCard
@@ -124,7 +124,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
           artSrc="/assets/map-locations/mossgrove/gym.png"
           artAlt="Mossgrove Grass Gym"
           eyebrow={save.badges.includes('Bloom') ? 'Badge earned' : `Grass Gym · ${save.gymProgress.grass + 1} / 3`}
-          title={save.gymProgress.grass === 2 ? 'Challenge Moss' : `Battle Trainer ${save.gymProgress.grass + 1}`}
+          title={save.badges.includes('Bloom') ? 'Rematch Moss' : save.gymProgress.grass === 2 ? 'Challenge Moss' : `Battle Trainer ${save.gymProgress.grass + 1}`}
           onClick={() => onTrainerBattle('grassGym')}
         />
         <MapLocationCard
@@ -179,7 +179,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
           artSrc="/assets/map-locations/voltspire/gym.png"
           artAlt="Voltspire Electric Gym"
           eyebrow={save.badges.includes('Spark') ? 'Badge earned' : `Electric Gym · ${save.gymProgress.electric + 1} / 3`}
-          title={save.gymProgress.electric === 2 ? 'Challenge Volt' : `Battle Trainer ${save.gymProgress.electric + 1}`}
+          title={save.badges.includes('Spark') ? 'Rematch Volt' : save.gymProgress.electric === 2 ? 'Challenge Volt' : `Battle Trainer ${save.gymProgress.electric + 1}`}
           onClick={() => onTrainerBattle('electricGym')}
         />
         <MapLocationCard
@@ -234,7 +234,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
           artSrc="/assets/map-locations/cloudrest/gym.png"
           artAlt="Cloudrest Cloud Gym"
           eyebrow={save.badges.includes('Breeze') ? 'Badge earned' : `Cloud Gym · ${save.gymProgress.cloud + 1} / 3`}
-          title={save.gymProgress.cloud === 2 ? 'Challenge Cirrus' : `Battle Trainer ${save.gymProgress.cloud + 1}`}
+          title={save.badges.includes('Breeze') ? 'Rematch Cirrus' : save.gymProgress.cloud === 2 ? 'Challenge Cirrus' : `Battle Trainer ${save.gymProgress.cloud + 1}`}
           onClick={() => onTrainerBattle('cloudGym')}
         />
         <MapLocationCard
@@ -277,7 +277,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
       </div>
       <div className="planet-map layered-planet-map" aria-label="Tidehaven locations">
         <MapLocationCard className="planet-location-card wild-location" artSrc="/assets/map-locations/tidehaven/wild.png" artAlt="Tidehaven reef wild trail" eyebrow="Explore" title="Wild dragons" onClick={() => onWildBattle(5)} />
-        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/tidehaven/gym.png" artAlt="Tidehaven Water Gym" eyebrow={save.badges.includes('Tide') ? 'Badge earned' : `Water Gym · ${save.gymProgress.water + 1} / 3`} title={save.gymProgress.water === 2 ? 'Challenge Marina' : `Battle Trainer ${save.gymProgress.water + 1}`} onClick={() => onTrainerBattle('waterGym')} />
+        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/tidehaven/gym.png" artAlt="Tidehaven Water Gym" eyebrow={save.badges.includes('Tide') ? 'Badge earned' : `Water Gym · ${save.gymProgress.water + 1} / 3`} title={save.badges.includes('Tide') ? 'Rematch Marina' : save.gymProgress.water === 2 ? 'Challenge Marina' : `Battle Trainer ${save.gymProgress.water + 1}`} onClick={() => onTrainerBattle('waterGym')} />
         <MapLocationCard className="planet-location-card healing-location" artSrc="/assets/map-locations/tidehaven/healing.png" artAlt="Tidehaven healing center" eyebrow="Healing Center" title="Rest your team" onClick={onHeal} />
         <MapLocationCard className="planet-location-card market-location" artSrc="/assets/map-locations/tidehaven/market.png" artAlt="Tidehaven market" eyebrow="Market" title="Browse Items" onClick={onMarket} />
         <MapLocationCard className="planet-location-card portal-location" artSrc="/assets/map-locations/tidehaven/portal.png" artAlt="Portal to other planets" eyebrow="Travel" title="Planet Map" onClick={() => onViewChange('map')} />
@@ -297,7 +297,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
       </div>
       <div className="planet-map layered-planet-map" aria-label="Frostveil locations">
         <MapLocationCard className="planet-location-card wild-location" artSrc="/assets/map-locations/frostveil/wild.png" artAlt="Frostveil crystal wild trail" eyebrow="Explore" title="Wild dragons" onClick={() => onWildBattle(6)} />
-        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/frostveil/gym.png" artAlt="Frostveil Ice Gym" eyebrow={save.badges.includes('Frost') ? 'Badge earned' : `Ice Gym · ${save.gymProgress.ice + 1} / 3`} title={save.gymProgress.ice === 2 ? 'Challenge Glacia' : `Battle Trainer ${save.gymProgress.ice + 1}`} onClick={() => onTrainerBattle('iceGym')} />
+        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/frostveil/gym.png" artAlt="Frostveil Ice Gym" eyebrow={save.badges.includes('Frost') ? 'Badge earned' : `Ice Gym · ${save.gymProgress.ice + 1} / 3`} title={save.badges.includes('Frost') ? 'Rematch Glacia' : save.gymProgress.ice === 2 ? 'Challenge Glacia' : `Battle Trainer ${save.gymProgress.ice + 1}`} onClick={() => onTrainerBattle('iceGym')} />
         <MapLocationCard className="planet-location-card healing-location" artSrc="/assets/map-locations/frostveil/healing.png" artAlt="Frostveil healing center" eyebrow="Healing Center" title="Rest your team" onClick={onHeal} />
         <MapLocationCard className="planet-location-card market-location" artSrc="/assets/map-locations/frostveil/market.png" artAlt="Frostveil market" eyebrow="Market" title="Browse Items" onClick={onMarket} />
         <MapLocationCard className="planet-location-card portal-location" artSrc="/assets/map-locations/frostveil/portal.png" artAlt="Portal to other planets" eyebrow="Travel" title="Planet Map" onClick={() => onViewChange('map')} />
@@ -317,7 +317,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
       </div>
       <div className="planet-map layered-planet-map" aria-label="Umbralis locations">
         <MapLocationCard className="planet-location-card wild-location" artSrc="/assets/map-locations/umbralis/wild.png" artAlt="Umbralis moonlit wild trail" eyebrow="Explore" title="Wild dragons" onClick={() => onWildBattle(7)} />
-        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/umbralis/gym.png" artAlt="Umbralis Dark Gym" eyebrow={save.badges.includes('Eclipse') ? 'Badge earned' : `Dark Gym · ${save.gymProgress.dark + 1} / 3`} title={save.gymProgress.dark === 2 ? 'Challenge Nyx' : `Battle Trainer ${save.gymProgress.dark + 1}`} onClick={() => onTrainerBattle('darkGym')} />
+        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/umbralis/gym.png" artAlt="Umbralis Dark Gym" eyebrow={save.badges.includes('Eclipse') ? 'Badge earned' : `Dark Gym · ${save.gymProgress.dark + 1} / 3`} title={save.badges.includes('Eclipse') ? 'Rematch Nyx' : save.gymProgress.dark === 2 ? 'Challenge Nyx' : `Battle Trainer ${save.gymProgress.dark + 1}`} onClick={() => onTrainerBattle('darkGym')} />
         <MapLocationCard
           className={save.badges.includes('Eclipse') ? 'planet-location-card jake-fortress-location' : 'planet-location-card jake-fortress-location locked'}
           artSrc="/assets/map-locations/umbralis/jake-fortress.png"
@@ -355,7 +355,7 @@ export function PlanetScreen({ save, planet, onViewChange, onWildBattle, onTrain
       </div>
       <div className="planet-map layered-planet-map" aria-label="Luminara locations">
         <MapLocationCard className="planet-location-card wild-location" artSrc="/assets/map-locations/luminara/wild.png" artAlt="Luminara sacred light garden trail" eyebrow="Explore" title="Wild dragons" onClick={() => onWildBattle(8)} />
-        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/luminara/gym.png" artAlt="Luminara Light Gym" eyebrow={save.badges.includes('Radiant') ? 'Badge earned' : `Light Gym · ${save.gymProgress.light + 1} / 3`} title={save.gymProgress.light === 2 ? 'Challenge Auriel' : `Battle Trainer ${save.gymProgress.light + 1}`} onClick={() => onTrainerBattle('lightGym')} />
+        <MapLocationCard className="planet-location-card gym-location" artSrc="/assets/map-locations/luminara/gym.png" artAlt="Luminara Light Gym" eyebrow={save.badges.includes('Radiant') ? 'Badge earned' : `Light Gym · ${save.gymProgress.light + 1} / 3`} title={save.badges.includes('Radiant') ? 'Rematch Auriel' : save.gymProgress.light === 2 ? 'Challenge Auriel' : `Battle Trainer ${save.gymProgress.light + 1}`} onClick={() => onTrainerBattle('lightGym')} />
         <MapLocationCard className="planet-location-card healing-location" artSrc="/assets/map-locations/luminara/healing.png" artAlt="Luminara healing center" eyebrow="Healing Center" title="Rest your team" onClick={onHeal} />
         <MapLocationCard className="planet-location-card market-location" artSrc="/assets/map-locations/luminara/market.png" artAlt="Luminara sacred market" eyebrow="Market" title="Browse Items" onClick={onMarket} />
         <MapLocationCard className="planet-location-card portal-location" artSrc="/assets/map-locations/luminara/portal.png" artAlt="Portal to other planets" eyebrow="Travel" title="Planet Map" onClick={() => onViewChange('map')} />

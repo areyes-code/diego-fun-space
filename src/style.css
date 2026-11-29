@@ -3575,6 +3575,151 @@
   padding: 18px clamp(14px, 3vw, 34px);
 }
 
+.settings-view {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  background:
+    linear-gradient(145deg, rgba(25, 41, 48, 0.78), rgba(35, 56, 58, 0.88)),
+    image-set(url('/assets/maps/willowvale-1280.avif') type('image/avif') 1x, url('/assets/maps/willowvale-1280.webp') type('image/webp') 1x, url('/assets/maps/willowvale-1536.avif') type('image/avif') 2x, url('/assets/maps/willowvale-1536.webp') type('image/webp') 2x) center / cover no-repeat;
+  padding: clamp(18px, 4vh, 38px) clamp(16px, 5vw, 58px);
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto 24px;
+  color: #fff;
+}
+
+.settings-heading h1 {
+  margin: 2px 0 4px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1;
+}
+
+.settings-heading p:last-child {
+  margin: 0;
+  color: #f7f3df;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.settings-card {
+  min-width: 0;
+  border: 2px solid var(--frost-light-border);
+  border-radius: 22px;
+  background: rgba(247, 245, 234, 0.94);
+  box-shadow: var(--frost-light-shadow);
+  padding: 22px;
+  color: var(--ink);
+}
+
+.settings-card-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #dff0da;
+  color: var(--green-dark);
+}
+
+.settings-card-icon.save-icon {
+  background: #ddecf3;
+  color: #347eaa;
+}
+
+.settings-card-icon.credits-icon {
+  background: #fff0bd;
+  color: #a57b1e;
+}
+
+.settings-card-icon.danger-icon {
+  background: #f2ddd8;
+  color: #9f453d;
+}
+
+.settings-card h2 {
+  margin: 14px 0 8px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 25px;
+}
+
+.settings-card p {
+  margin: 8px 0;
+  color: #657169;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.settings-summary {
+  margin: 14px 0 0;
+}
+
+.settings-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #d9d6c7;
+  padding: 9px 0;
+}
+
+.settings-summary dt {
+  color: #657169;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.settings-summary dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.settings-note {
+  border-left: 3px solid #9eb091;
+  padding-left: 10px;
+}
+
+.settings-danger-card {
+  border-color: rgba(159, 69, 61, 0.35);
+  background: rgba(255, 246, 242, 0.95);
+}
+
+.settings-credits-card .settings-credits-button {
+  width: 100%;
+  margin-top: 16px;
+  border-color: rgba(255, 229, 133, 0.72);
+  background: rgba(38, 50, 58, 0.94);
+  color: #fff8d8;
+  box-shadow: 0 5px 0 rgba(20, 29, 34, 0.96);
+}
+
+.danger-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  border: 2px solid #8f342e;
+  border-radius: 13px;
+  background: #a94a41;
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #73302b;
+}
+
 .dex-heading {
   display: flex;
   align-items: end;
@@ -4313,6 +4458,68 @@
   border-color: rgba(255, 229, 133, 0.75);
   background: rgba(31, 42, 44, 0.92);
   box-shadow: 0 24px 80px rgba(10, 17, 19, 0.52), 0 0 48px rgba(255, 222, 105, 0.18);
+}
+
+.champion-rules-screen {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(255, 231, 142, 0.24), transparent 30%),
+    linear-gradient(145deg, rgba(25, 38, 44, 0.88), rgba(34, 31, 40, 0.95)),
+    image-set(url('/assets/battlegrounds/champion-luminara-1280.avif') type('image/avif') 1x, url('/assets/battlegrounds/champion-luminara-1280.webp') type('image/webp') 1x, url('/assets/battlegrounds/champion-luminara-1536.avif') type('image/avif') 2x, url('/assets/battlegrounds/champion-luminara-1536.webp') type('image/webp') 2x) center / cover no-repeat;
+}
+
+.champion-rules-card {
+  width: min(700px, 92vw);
+  border-color: rgba(255, 229, 133, 0.75);
+  background: rgba(31, 42, 44, 0.92);
+}
+
+.champion-rules-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 14px;
+  text-align: left;
+}
+
+.champion-rules-list > div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 12px 14px;
+}
+
+.champion-rule-number {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe18a;
+  color: #29383c;
+  font-weight: 900;
+}
+
+.champion-rules-list p {
+  margin: 0;
+  color: #f7f3df;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.champion-rules-list strong {
+  color: #ffe8a5;
+}
+
+.champion-rules-hint {
+  border-left: 3px solid #dff4b5;
+  color: #dff4b5 !important;
+  margin: 16px 0 20px !important;
+  padding-left: 12px;
+  text-align: left;
+  font-size: 13px !important;
 }
 
 .champion-arena-event-art {
@@ -5059,6 +5266,10 @@
 
   .dex-grid {
     grid-template-columns: repeat(4, minmax(100px, 1fr));
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -182,6 +182,33 @@ export function EventScreen({ event, currentPlanet, onDismiss, party, playerName
     )
   }
 
+  if (event.kind === 'championBattleRules') {
+    return (
+      <main className="celebration-screen champion-rules-screen event-planet-8">
+        <section className="celebration-card champion-rules-card" role="dialog" aria-modal="true" aria-labelledby="champion-rules-title">
+          <p className="eyebrow">Championship battle rules</p>
+          <h1 id="champion-rules-title">Switch wisely</h1>
+          <div className="champion-rules-list">
+            <div>
+              <span className="champion-rule-number">1</span>
+              <p><strong>Switching is followed by an attack.</strong> After you switch a Party dragon, or Mark counter-switches his active dragon, your next action must be an attack.</p>
+            </div>
+            <div>
+              <span className="champion-rule-number">2</span>
+              <p><strong>A fainting dragon is the exception.</strong> If your active dragon faints, you may choose a replacement immediately.</p>
+            </div>
+            <div>
+              <span className="champion-rule-number">3</span>
+              <p><strong>Mark can counter-switch freely.</strong> He may answer your attacks or switches with a type advantage. An attack clears the switch lock for the following turn.</p>
+            </div>
+          </div>
+          <p className="champion-rules-hint">When switching is locked, the Party buttons explain: “Attack this turn before switching again.”</p>
+          <EventContinueButton key="championBattleRules" onClick={onDismiss}>Begin the championship</EventContinueButton>
+        </section>
+      </main>
+    )
+  }
+
   if (event.kind === 'championReveal') {
     return (
       <main className="celebration-screen champion-reveal-screen event-planet-8">

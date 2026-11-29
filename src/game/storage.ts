@@ -60,6 +60,7 @@ export function migrateSave(parsed: Partial<GameSave> & { bench?: DragonInstance
     darkGangDefeated: parsed.darkGangDefeated ?? false,
     championDefeated: parsed.championDefeated ?? false,
     championArenaVisited: parsed.championArenaVisited ?? false,
+    championBattleRulesSeen: parsed.championBattleRulesSeen ?? false,
     currentPlanet: validPlanetIds.includes(parsed.currentPlanet as typeof validPlanetIds[number])
       ? parsed.currentPlanet!
       : 1,

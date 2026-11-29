@@ -1,5 +1,5 @@
 import { createDragon, dragonSpecies, getEffectiveness, speciesById } from '../data'
-import type { DragonInstance, GameSave, Move } from '../types'
+import type { DragonInstance, DragonType, GameSave, Move } from '../types'
 
 export interface AttackResult {
   hit: boolean
@@ -90,20 +90,78 @@ export function effectivenessText(effectiveness: number): string {
   return ''
 }
 
-export function getWildEncounterLevel(stage: 1 | 2, roll: () => number = Math.random): number {
-  if (stage === 1) return 5 + Math.floor(roll() * 3)
-  return roll() < 0.10 ? 9 : 8
+type PlanetId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+interface WildTier {
+  minLevel: number
+  maxLevel: number
+  stageWeights: Partial<Record<1 | 2 | 3, number>>
 }
 
-export function getWildEncounter(roll: () => number = Math.random): { speciesId: string; level: number } {
-  const stage: 1 | 2 = roll() < 0.6 ? 1 : 2
-  const pool = dragonSpecies.filter((species) =>
+export const wildTiers: Record<PlanetId, WildTier> = {
+  1: { minLevel: 5, maxLevel: 10, stageWeights: { 1: 0.7, 2: 0.3 } },
+  2: { minLevel: 7, maxLevel: 13, stageWeights: { 1: 0.45, 2: 0.55 } },
+  3: { minLevel: 12, maxLevel: 18, stageWeights: { 1: 0.15, 2: 0.7, 3: 0.15 } },
+  4: { minLevel: 17, maxLevel: 23, stageWeights: { 2: 0.5, 3: 0.5 } },
+  5: { minLevel: 22, maxLevel: 27, stageWeights: { 2: 0.25, 3: 0.75 } },
+  6: { minLevel: 26, maxLevel: 31, stageWeights: { 2: 0.1, 3: 0.9 } },
+  7: { minLevel: 31, maxLevel: 36, stageWeights: { 3: 1 } },
+  8: { minLevel: 36, maxLevel: 40, stageWeights: { 3: 1 } },
+}
+
+export const planetHabitats: Record<PlanetId, { native: DragonType[]; companion: DragonType[] }> = {
+  1: { native: ['fire'], companion: ['grass', 'electric'] },
+  2: { native: ['grass'], companion: ['water', 'cloud'] },
+  3: { native: ['electric'], companion: ['fire', 'cloud'] },
+  4: { native: ['cloud'], companion: ['electric', 'ice'] },
+  5: { native: ['water'], companion: ['grass', 'ice'] },
+  6: { native: ['ice'], companion: ['water', 'cloud'] },
+  7: { native: ['dark'], companion: ['cloud', 'ice'] },
+  8: { native: ['fire', 'grass', 'electric', 'cloud', 'water', 'ice', 'dark'], companion: [] },
+}
+
+function weightedStage(tier: WildTier, roll: () => number): 1 | 2 | 3 {
+  const value = roll()
+  let cumulative = 0
+  for (const [stage, weight] of Object.entries(tier.stageWeights)) {
+    cumulative += weight
+    if (value < cumulative) return Number(stage) as 1 | 2 | 3
+  }
+  return 3 in tier.stageWeights ? 3 : 2 in tier.stageWeights ? 2 : 1
+}
+
+export function getWildEncounterLevel(
+  _stage: 1 | 2 | 3,
+  progressPlanet: PlanetId = 1,
+  roll: () => number = Math.random,
+): number {
+  const tier = wildTiers[progressPlanet]
+  return tier.minLevel + Math.floor(roll() * (tier.maxLevel - tier.minLevel + 1))
+}
+
+export function getWildEncounter(
+  locationPlanet: PlanetId = 1,
+  progressPlanet: PlanetId = 1,
+  roll: () => number = Math.random,
+): { speciesId: string; level: number } {
+  const tier = wildTiers[progressPlanet]
+  const habitat = planetHabitats[locationPlanet]
+  const stage = weightedStage(tier, roll)
+  const eligible = dragonSpecies.filter((species) =>
     species.stage === stage
     && species.type !== 'light'
     && !(legendaryDragonIds as readonly string[]).includes(species.id),
   )
+  const nativePool = eligible.filter((species) => habitat.native.includes(species.type))
+  const companionPool = eligible.filter((species) => habitat.companion.includes(species.type))
+  const habitatRoll = roll()
+  const pool = habitatRoll < 0.7 && nativePool.length > 0
+    ? nativePool
+    : habitatRoll < 0.9 && companionPool.length > 0
+      ? companionPool
+      : eligible
   const speciesId = pool[Math.floor(roll() * pool.length)].id
-  return { speciesId, level: getWildEncounterLevel(stage, roll) }
+  return { speciesId, level: getWildEncounterLevel(stage, progressPlanet, roll) }
 }
 
 export function isDarkGangAmbush(roll: () => number = Math.random): boolean {
@@ -223,13 +281,21 @@ export function getOpponentTeam(
   gangProgressPlanet: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 = 1,
   roll: () => number = Math.random,
 ): DragonInstance[] {
+  const createTeam = (
+    team: readonly (readonly [string, number])[],
+    rematchBoost = 0,
+  ) => team.map(([speciesId, baseLevel], index) => {
+    const jakeCeiling = [34, 38, 38, 42][index] ?? 42
+    const level = baseLevel + rematchBoost
+    return createDragon(speciesId, rematchBoost > 0 ? Math.min(59, jakeCeiling, level) : level)
+  })
   if (kind === 'fireGym') {
     const teams = [
       [['sparkfox', 5], ['cindrake', 6], ['glowmoth', 7]],
       [['flamewhisk', 8], ['fluxite', 9], ['pyrocub', 10]],
       [['infernotail', 12], ['infernastra', 14], ['rubyblaze', 14], ['ashrex', 16]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 1) : 0)
   }
   if (kind === 'grassGym') {
     const teams = [
@@ -237,7 +303,7 @@ export function getOpponentTeam(
       [['florwick', 10], ['leafling', 11], ['thornling', 12]],
       [['bloomstrider', 14], ['canopyshade', 16], ['bramblewhip', 16], ['groveclaw', 18]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 2) : 0)
   }
   if (kind === 'electricGym') {
     const teams = [
@@ -245,7 +311,7 @@ export function getOpponentTeam(
       [['volthare', 12], ['volthorn', 13], ['gearstrike', 14], ['spiralvolt', 15]],
       [['stormaxa', 17], ['thundermaw', 19], ['turbovolt', 19], ['shockfuzz', 21]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 3) : 0)
   }
   if (kind === 'cloudGym') {
     const teams = [
@@ -253,7 +319,7 @@ export function getOpponentTeam(
       [['nimbuskit', 16], ['cirruspaw', 17], ['stratolift', 18], ['fogwhirler', 18]],
       [['aerowisp', 21], ['skycrest', 23], ['cumulussovereign', 23], ['nimbusdancer', 25]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 4) : 0)
   }
   if (kind === 'waterGym') {
     const teams = [
@@ -261,7 +327,7 @@ export function getOpponentTeam(
       [['tidehopper', 20], ['marivolt', 21], ['reefsprite', 22], ['floatwhisper', 22]],
       [['leviquill', 25], ['tidewyrm', 27], ['coraluxe', 27], ['aeroquell', 29]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 5) : 0)
   }
   if (kind === 'iceGym') {
     const teams = [
@@ -269,7 +335,7 @@ export function getOpponentTeam(
       [['glacibun', 24], ['frosthorn', 25], ['glacielf', 26], ['blizzkit', 26]],
       [['boreastra', 29], ['cryowyrm', 31], ['icewarden', 31], ['frostdrake', 33]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 6) : 0)
   }
   if (kind === 'darkGym') {
     const teams = [
@@ -277,7 +343,7 @@ export function getOpponentTeam(
       [['noxibear', 28], ['nightfang', 29], ['shadowmind', 30], ['shadowstalk', 30]],
       [['umbrawyrm', 33], ['voidscale', 35], ['noctilith', 35], ['phantomcrest', 37]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], phase === 2 ? 3 * (gangProgressPlanet - 7) : 0)
   }
   if (kind === 'lightGym') {
     const teams = [
@@ -285,7 +351,7 @@ export function getOpponentTeam(
       [['rayfaun', 32], ['rayhorn', 33], ['rainbright', 34], ['coronaflame', 34]],
       [['solcrest', 37], ['dawnflare', 39], ['prismarch', 39], ['radianthalo', 41]],
     ] as const
-    return teams[phase].map(([speciesId, level]) => createDragon(speciesId, level))
+    return createTeam(teams[phase], 0)
   }
   if (kind === 'jakeBoss') {
     return [

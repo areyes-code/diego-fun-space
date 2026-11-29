@@ -11,6 +11,7 @@ import { useGameController } from './hooks/useGameController'
 import type { View } from './types'
 import { UnlockScreen } from './components/UnlockScreen'
 import { MarketScreen } from './components/screens/MarketScreen'
+import { SettingsScreen } from './components/screens/SettingsScreen'
 import { CostConfirmDialog } from './components/CostConfirmDialog'
 import { AMBUSH_ESCAPE_COST, getHealingCost, GYM_ENTRY_COST, normalizeCoins, PORTAL_COST } from './game/economy'
 
@@ -181,12 +182,19 @@ function App() {
         />
       )}
 
+      {game.view === 'settings' && (
+        <SettingsScreen
+          save={game.save}
+          onReset={game.resetGame}
+          onReplayCredits={game.showChampionCredits}
+        />
+      )}
+
       {/* Temporary localhost debug action is wired through onUnlockAll. */}
       <BottomNav
         view={game.view}
         currentPlanet={currentPlanet}
         setView={game.setView}
-        onReset={game.resetGame}
         onUnlockAll={game.debugUnlockAll}
       />
 

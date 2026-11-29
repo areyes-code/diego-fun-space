@@ -161,6 +161,7 @@ export function useGameController() {
       darkGangDefeated: false,
       championDefeated: false,
       championArenaVisited: false,
+      championBattleRulesSeen: false,
       currentPlanet: 0,
       mossgroveCaptureBaseline: 0,
       hasVisitedEmberfall: false,
@@ -443,7 +444,7 @@ export function useGameController() {
       beginTrainerBattle('gang', planet)
       return
     }
-    const { speciesId, level } = getWildEncounter()
+    const { speciesId, level } = getWildEncounter(planet, getHighestUnlockedPlanet(save))
     const enemy = createDragon(speciesId, level)
     markSeen(speciesId)
     setBattle({
@@ -589,9 +590,17 @@ export function useGameController() {
         return
       }
       if (!beginTrainerBattle(kind)) return
+      const firstBattleEvents: BattleEvent[] = []
       if (!save.championArenaVisited) {
         setSave((current) => current ? { ...current, championArenaVisited: true } : current)
-        setEventQueue([{ kind: 'championArenaIntro' }])
+        firstBattleEvents.push({ kind: 'championArenaIntro' })
+      }
+      if (!save.championBattleRulesSeen) {
+        setSave((current) => current ? { ...current, championBattleRulesSeen: true } : current)
+        firstBattleEvents.push({ kind: 'championBattleRules' })
+      }
+      if (firstBattleEvents.length > 0) {
+        setEventQueue(firstBattleEvents)
       }
       return
     }

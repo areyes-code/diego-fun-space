@@ -1,6 +1,6 @@
 import type { View } from '../types'
 import type { ReactNode } from 'react'
-import { CoinVertical, Planet, ScanSmiley, Strategy } from '@phosphor-icons/react'
+import { CoinVertical, GearSix, Planet, ScanSmiley, Strategy } from '@phosphor-icons/react'
 import { BadgeIcon } from './BadgeIcon'
 import { normalizeCoins } from '../game/economy'
 import { assetUrl } from '../assets'
@@ -60,11 +60,10 @@ interface BottomNavProps {
   view: View
   currentPlanet: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   setView: (view: View) => void
-  onReset: () => void
   onUnlockAll?: () => void
 }
 
-export function BottomNav({ view, currentPlanet, setView, onReset, onUnlockAll }: BottomNavProps) {
+export function BottomNav({ view, currentPlanet, setView, onUnlockAll }: BottomNavProps) {
   const navButton = (target: View, label: string, icon: ReactNode) => (
     <button className={view === target ? 'nav-button active' : 'nav-button'} onClick={() => setView(target)} type="button">
       <span className="nav-icon" aria-hidden="true">{icon}</span>
@@ -84,7 +83,7 @@ export function BottomNav({ view, currentPlanet, setView, onReset, onUnlockAll }
       </button>
       {navButton('dex', 'Dragon Dex', <ScanSmiley size={35} weight="fill" />)}
       {navButton('team', 'Team', <Strategy size={35} weight="fill" />)}
-      <button className="nav-button" type="button" onClick={onReset}>Reset</button>
+      {navButton('settings', 'Settings', <GearSix size={35} weight="fill" />)}
       {/* Temporary localhost debug cheat; the controller omits this action on other hosts. */}
       {onUnlockAll && <button className="nav-button" type="button" onClick={onUnlockAll}>Unlock</button>}
     </nav>

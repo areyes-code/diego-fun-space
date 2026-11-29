@@ -106,6 +106,7 @@ describe('save migration', () => {
     expect(migrated.coins).toBe(35)
     expect(migrated.championDefeated).toBe(false)
     expect(migrated.championArenaVisited).toBe(false)
+    expect(migrated.championBattleRulesSeen).toBe(false)
     expect(migrated.reserve).toEqual([legacyReserveDragon])
     expect(migrated.captureCounts.embbite).toBe(1)
     expect(migrated.gymProgress).toEqual({ fire: 0, grass: 0, electric: 0, cloud: 0, water: 0, ice: 0, dark: 0, light: 0 })
@@ -118,6 +119,10 @@ describe('save migration', () => {
 
   it('preserves a completed Champion Arena introduction during migration', () => {
     expect(migrateSave(makeSave({ championArenaVisited: true })).championArenaVisited).toBe(true)
+  })
+
+  it('preserves the champion switching-rules introduction during migration', () => {
+    expect(migrateSave(makeSave({ championBattleRulesSeen: true })).championBattleRulesSeen).toBe(true)
   })
 })
 
