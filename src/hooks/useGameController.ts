@@ -196,6 +196,11 @@ export function useGameController() {
       setSave((current) => current ? { ...current, currentPlanet: battlePlanet } : current)
       setViewState(planetView(battlePlanet))
     }
+    if (dismissedEvent?.kind === 'championCredits') {
+      setBattle(null)
+      setSave((current) => current ? { ...current, currentPlanet: 8 } : current)
+      setViewState('planet8')
+    }
   }
 
   const [unlockScreenOpen, setUnlockScreenOpen] = useState(false)
@@ -307,6 +312,11 @@ export function useGameController() {
     })
     setActivePartyIndex(0)
     setToast('Party gained 10 levels.')
+  }
+
+  const showChampionCredits = () => {
+    setUnlockScreenOpen(false)
+    setEventQueue([{ kind: 'championCredits' }])
   }
 
   const markSeen = (speciesId: string) => {
@@ -850,7 +860,7 @@ export function useGameController() {
         setEventQueue((queue) => [...queue, { kind: 'jakeVictory' }])
       }
       if (battle.kind === 'champion') {
-        setEventQueue((queue) => [...queue, { kind: 'championVictory' }])
+        setEventQueue((queue) => [...queue, { kind: 'championVictory' }, { kind: 'championCredits' }])
       }
 
       setSave((current) => {
@@ -1202,6 +1212,7 @@ export function useGameController() {
     applyUnlocks,
     giveDebugCoins,
     levelPartyBy10,
+    showChampionCredits,
     closeUnlockScreen: () => setUnlockScreenOpen(false),
     dismissEvent,
     requestHealing,

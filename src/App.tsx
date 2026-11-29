@@ -35,6 +35,19 @@ function App() {
     return <OpeningStory save={game.save} onFinish={game.finishIntro} />
   }
 
+  if (game.eventQueue[0]?.kind === 'championCredits') {
+    return (
+      <EventScreen
+        event={game.eventQueue[0]}
+        currentPlanet={currentPlanet}
+        onDismiss={game.dismissEvent}
+        party={game.save.party}
+        playerName={game.save.playerName}
+        onChampionHeal={game.useChampionRest}
+      />
+    )
+  }
+
   if (game.view === 'battle' && game.battle) {
     const activeIndex = game.save.party[game.activePartyIndex]?.hp > 0
       ? game.activePartyIndex
@@ -48,6 +61,7 @@ function App() {
           currentPlanet={currentPlanet}
           onDismiss={game.dismissEvent}
           party={game.save.party}
+          playerName={game.save.playerName}
           onChampionHeal={game.useChampionRest}
         />
       )
@@ -182,6 +196,7 @@ function App() {
           onApply={game.applyUnlocks}
           onGiveCoins={game.giveDebugCoins}
           onLevelParty={game.levelPartyBy10}
+          onShowCredits={game.showChampionCredits}
           onClose={game.closeUnlockScreen}
         />
       )}

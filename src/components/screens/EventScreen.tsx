@@ -11,6 +11,7 @@ interface EventScreenProps {
   currentPlanet: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   onDismiss: () => void
   party: DragonInstance[]
+  playerName: string
   onChampionHeal: (instanceId: string) => void
 }
 
@@ -30,8 +31,96 @@ function EventContinueButton({ children, onClick }: { children: ReactNode; onCli
   )
 }
 
-export function EventScreen({ event, currentPlanet, onDismiss, party, onChampionHeal }: EventScreenProps) {
+function ChampionCredits({ playerName, onComplete }: { playerName: string; onComplete: () => void }) {
+  return (
+    <main className="champion-credits-screen" aria-labelledby="champion-credits-title">
+      <button className="credits-skip-button" type="button" onClick={onComplete}>Skip credits</button>
+      <div className="champion-credits-viewport">
+        <div className="champion-credits-roll" onAnimationEnd={onComplete}>
+          <img
+            className="champion-credits-app-icon"
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            width={128}
+            height={128}
+            alt="Starcrest Dragons app icon"
+          />
+          <p className="eyebrow">A Starcrest Dragons story</p>
+          <h1 id="champion-credits-title">STARCREST</h1>
+          <p className="champion-credits-tagline">The crown has found a new champion.</p>
+
+          <section>
+            <h2>New Champion of Starcrest</h2>
+            <p>{playerName}</p>
+          </section>
+
+          <section>
+            <h2>The journey</h2>
+            <p>Eight worlds crossed</p>
+            <p>Eight Gym Badges earned</p>
+            <p>Four legendary companions discovered</p>
+            <p>Champion Mark defeated</p>
+          </section>
+
+          <section>
+            <h2>The worlds</h2>
+            <p>Willowvale · Emberfall · Mossgrove · Voltspire</p>
+            <p>Cloudrest · Tidehaven · Frostveil</p>
+            <p>Umbralis · Luminara</p>
+          </section>
+
+          <section>
+            <h2>Every battle mattered</h2>
+            <p>Every catch. Every switch. Every brave last move.</p>
+            <p>Starcrest will remember them all.</p>
+          </section>
+
+          <section className="champion-production-credits">
+            <h2>Production Credits</h2>
+            <div className="champion-credit-row"><span>Game Director</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Executive Producer</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Game Design</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Story &amp; Writing</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Art Direction</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Character Design</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>UI / UX Design</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Quality Assurance</span><strong>Diego</strong></div>
+            <div className="champion-credit-row"><span>Game Developer</span><strong>Andres</strong></div>
+          </section>
+
+          <section className="champion-special-thanks">
+            <h2>Special Thanks</h2>
+            <div className="champion-thanks-row">
+              <DragonIcon species={speciesById.diegorion} size={128} />
+              <p><strong>Diego</strong><small>with Diegorion</small></p>
+            </div>
+            <div className="champion-thanks-row">
+              <DragonIcon species={speciesById.hudsorion} size={128} />
+              <p><strong>Hudson</strong><small>with Hudsorion</small></p>
+            </div>
+            <div className="champion-thanks-row">
+              <DragonIcon species={speciesById.phurion} size={128} />
+              <p><strong>Phu</strong><small>with Phurion</small></p>
+            </div>
+            <div className="champion-thanks-row">
+              <DragonIcon species={speciesById.vihaarion} size={128} />
+              <p><strong>Vihaan</strong><small>with Vihaarion</small></p>
+            </div>
+          </section>
+
+          <p className="champion-credits-finale">Thank you for playing, {playerName}.</p>
+          <p className="champion-credits-end">Your story continues in Luminara.</p>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+export function EventScreen({ event, currentPlanet, onDismiss, party, playerName, onChampionHeal }: EventScreenProps) {
   const planetClass = `event-planet-${currentPlanet}`
+
+  if (event.kind === 'championCredits') {
+    return <ChampionCredits playerName={playerName} onComplete={onDismiss} />
+  }
 
   if (event.kind === 'championRest') {
     const [selectedId, setSelectedId] = useState(

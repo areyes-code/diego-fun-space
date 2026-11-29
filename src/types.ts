@@ -80,6 +80,7 @@ export type BattleEvent =
   | { kind: 'championReveal' }
   | { kind: 'championArenaIntro' }
   | { kind: 'championVictory' }
+  | { kind: 'championCredits' }
   | { kind: 'championRest' }
   | { kind: 'catch'; speciesId: string; joinedParty: boolean }
   | { kind: 'escape'; speciesId: string; attempts: number }

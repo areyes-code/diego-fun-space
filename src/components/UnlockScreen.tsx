@@ -16,6 +16,7 @@ interface UnlockScreenProps {
   onApply: (options: UnlockOptions) => void
   onGiveCoins: () => void
   onLevelParty: () => void
+  onShowCredits: () => void
   onClose: () => void
 }
 
@@ -23,7 +24,7 @@ const gymTypes = ['fire', 'grass', 'electric', 'cloud', 'water', 'ice', 'dark', 
 const gymNames = ['Emberfall', 'Mossgrove', 'Voltspire', 'Cloudrest', 'Tidehaven', 'Frostveil', 'Umbralis', 'Luminara'] as const
 const progressLabels = ['No progress', 'Trainer 1 defeated', 'Trainer 2 defeated', 'Leader defeated'] as const
 
-export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onClose }: UnlockScreenProps) {
+export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onShowCredits, onClose }: UnlockScreenProps) {
   const [options, setOptions] = useState<UnlockOptions>({
     gymProgress: { ...save.gymProgress },
     badges: [...save.badges],
@@ -103,6 +104,7 @@ export function UnlockScreen({ save, onApply, onGiveCoins, onLevelParty, onClose
         <div className="unlock-actions">
           <button className="secondary-button unlock-coins-button" type="button" onClick={onGiveCoins}>Give 1,000 Coins</button>
           <button className="secondary-button unlock-level-button" type="button" onClick={onLevelParty}>Party +10 levels</button>
+          <button className="secondary-button" type="button" onClick={onShowCredits}>Play credits</button>
           <button className="secondary-button" type="button" onClick={onClose}>Cancel</button>
           <button className="primary-button" type="button" onClick={() => onApply(options)}>Apply selected</button>
         </div>
