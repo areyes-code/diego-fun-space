@@ -40,30 +40,31 @@ function ChampionCredits({ playerName, onComplete }: { playerName: string; onCom
           <img
             className="champion-credits-app-icon"
             src={`${import.meta.env.BASE_URL}favicon.svg`}
-            width={128}
-            height={128}
+            width={300}
+            height={300}
             alt="Starcrest Dragons app icon"
           />
-          <p className="eyebrow">A Starcrest Dragons story</p>
-          <h1 id="champion-credits-title">STARCREST</h1>
-          <p className="champion-credits-tagline">The crown has found a new champion.</p>
+          <p className="champion-credits-eyebrow">A JOURNEY BEYOND THE STARS</p>
+          <h1 id="champion-credits-title">STARCREST DRAGONS</h1>
+          <p className="champion-credits-tagline">You have become the greatest Dragon Tamer in Starcrest.</p>
 
           <section>
-            <h2>New Champion of Starcrest</h2>
-            <p>{playerName}</p>
+            <h2>The crown has found a new champion!</h2>
+            <h1>{playerName}</h1>
           </section>
 
           <section>
             <h2>The journey</h2>
-            <p>Eight worlds crossed</p>
+            <p>Eight planets crossed</p>
             <p>Eight Gym Badges earned</p>
+            <p>Jake and the Dark Gang crushed</p>
             <p>Four legendary companions discovered</p>
             <p>Champion Mark defeated</p>
           </section>
 
           <section>
-            <h2>The worlds</h2>
-            <p>Willowvale · Emberfall · Mossgrove · Voltspire</p>
+            <h2>The planets</h2>
+            <p>Emberfall · Mossgrove · Voltspire</p>
             <p>Cloudrest · Tidehaven · Frostveil</p>
             <p>Umbralis · Luminara</p>
           </section>
@@ -76,15 +77,15 @@ function ChampionCredits({ playerName, onComplete }: { playerName: string; onCom
 
           <section className="champion-production-credits">
             <h2>Production Credits</h2>
-            <div className="champion-credit-row"><span>Game Director</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Executive Producer</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Game Design</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Story &amp; Writing</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Art Direction</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Character Design</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>UI / UX Design</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Quality Assurance</span><strong>Diego</strong></div>
-            <div className="champion-credit-row"><span>Game Developer</span><strong>Andres</strong></div>
+            <h3 className="champion-credit-row"><span>Game Director</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Executive Producer</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Game Design</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Story &amp; Writing</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Art Direction</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Character Design</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>UI / UX Design</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Quality Assurance</span><strong>Diego</strong></h3>
+            <h3 className="champion-credit-row"><span>Game Developer</span><strong>Andres</strong></h3>
           </section>
 
           <section className="champion-special-thanks">

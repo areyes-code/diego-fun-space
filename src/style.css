@@ -4161,8 +4161,8 @@
 
 .champion-credits-app-icon {
   display: block;
-  width: 128px;
-  height: 128px;
+  width: 300px;
+  height: 300px;
   margin: 0 auto 22px;
   border-radius: 28px;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 231, 154, 0.18);
@@ -4175,6 +4175,15 @@
   font-size: clamp(54px, 9vw, 108px);
   line-height: 0.95;
   letter-spacing: 0.09em;
+}
+
+.champion-credits-eyebrow {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .champion-credits-tagline {
